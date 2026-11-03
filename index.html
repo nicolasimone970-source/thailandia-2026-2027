@@ -589,5 +589,220 @@ setInterval(countdown,36e5);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){countdown();renderItinerary()}});
 });
 </script>
+  <!--
+  UPGRADE "Lanterne & Pallina" per Thailandia Travel Hub
+  Come si usa: incolla tutto questo blocco <script> subito prima di </body>,
+  dopo il tuo script esistente. Non tocca dati, localStorage né contenuti.
+-->
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ========== STILE ========== */
+const css = `
+/* Barra di avanzamento */
+.sp-bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:1040;transform-origin:0 50%;transform:scaleX(0);will-change:transform;background:linear-gradient(90deg,#0d9488,#fcd34d,#f59e0b);box-shadow:0 0 10px rgba(245,158,11,.6);pointer-events:none}
+
+/* Pallina che rimbalza lungo il bordo */
+.sb-rail{position:fixed;right:max(7px,env(safe-area-inset-right,0px));top:20vh;height:60vh;width:22px;z-index:1030;pointer-events:none;opacity:.92;transition:opacity .4s}
+.sb-rail.off{opacity:0;visibility:hidden}
+.sb-line,.sb-fill{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;border-radius:2px}
+.sb-line{height:100%;background:linear-gradient(#0d9488,#f59e0b);opacity:.22}
+.sb-fill{height:0;background:linear-gradient(#0d9488,#f59e0b);box-shadow:0 0 8px rgba(245,158,11,.5)}
+.sb{position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform}
+.sb span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe0 0,#fcd34d 38%,#f59e0b 72%,#b45309 100%);animation:sbGlow 2.6s ease-in-out infinite alternate}
+.sb span.hit{animation:sbHit .55s ease-out,sbGlow 2.6s ease-in-out infinite alternate}
+.sb:focus-visible{outline:3px solid rgba(13,148,136,.6);outline-offset:3px;border-radius:50%}
+.sb-tr{position:absolute;left:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fcd34d;box-shadow:0 0 8px #f59e0b;animation:sbTr .75s ease-out forwards}
+@keyframes sbTr{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes sbGlow{from{box-shadow:0 0 10px rgba(245,158,11,.6),0 0 20px rgba(252,211,77,.3)}to{box-shadow:0 0 16px rgba(245,158,11,.9),0 0 34px rgba(252,211,77,.55)}}
+@keyframes sbHit{0%{transform:scale(1.7,.5)}35%{transform:scale(.75,1.35)}65%{transform:scale(1.12,.9)}100%{transform:scale(1)}}
+@media(max-width:575.98px){.sb-rail{right:3px;width:18px}.sb{width:18px;height:18px;margin:-9px 0 0 -9px}}
+
+/* Scintille al tocco */
+.em2{position:fixed;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fcd34d;box-shadow:0 0 8px #f59e0b;pointer-events:none;z-index:2000;animation:em2 .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes em2{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+/* Hero: altre lanterne, onde e parallasse */
+.hero .container{position:relative;z-index:3;will-change:transform,opacity}
+.floating-lanterns{will-change:transform}
+.lantern2{position:absolute;bottom:-40px;border-radius:50% 50% 42% 42%;background:radial-gradient(circle at 50% 40%,#fff7b0 0,#fbbf24 55%,#b45309 100%);box-shadow:0 0 12px #f59e0b,0 0 28px rgba(252,211,77,.55);opacity:0;animation:lanternUp 12s ease-in-out infinite}
+@keyframes lanternUp{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.85}50%{transform:translate3d(var(--sw),calc(var(--rise,420px)*-.5),0) scale(.9)}100%{transform:translate3d(calc(var(--sw)*-.5),calc(var(--rise,420px)*-1),0) scale(1.1);opacity:0}}
+.hero-wave{position:absolute;left:0;right:0;bottom:0;height:56px;z-index:2;pointer-events:none}
+.hero-wave i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none'%3E%3Cpath d='M0 28Q150 8 300 28T600 28T900 28T1200 28V56H0Z' fill='%23fff' fill-opacity='.14'/%3E%3C/svg%3E") repeat-x 0 100%/1200px 56px;animation:wave1 16s linear infinite}
+.hero-wave i+i{opacity:.7;background-size:900px 44px;animation:wave2 24s linear infinite reverse}
+@keyframes wave1{to{background-position-x:1200px}}
+@keyframes wave2{to{background-position-x:900px}}
+
+/* Tab: indicatore elastico che scivola */
+.tab-ind{position:absolute;z-index:-1;left:0;top:0;border-radius:14px;background:var(--teal);box-shadow:0 4px 14px rgba(13,148,136,.35);pointer-events:none;transition:transform .5s cubic-bezier(.34,1.45,.64,1),width .5s cubic-bezier(.34,1.45,.64,1),height .3s}
+.tab-ind.no-t{transition:none}
+.tabs .nav-link.active{background:transparent;box-shadow:none;transform:none;color:#fff}
+
+/* Rifiniture */
+.count b,.kpi h5,#tot,.fw-bold.fs-5{font-variant-numeric:tabular-nums}
+.tbl tr:hover{transform:none}
+a:focus-visible,.btn:focus-visible,.nav-link:focus-visible{outline:3px solid rgba(13,148,136,.5);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .lantern2,.hero-wave,.sb-rail,.em2{display:none!important}
+}`;
+const st = document.createElement('style');
+st.textContent = css;
+document.head.appendChild(st);
+
+/* ========== ELEMENTI ========== */
+const bar = document.createElement('div');
+bar.className = 'sp-bar';
+bar.setAttribute('aria-hidden', 'true');
+document.body.prepend(bar);
+
+const rail = document.createElement('div');
+rail.className = 'sb-rail off';
+rail.innerHTML = '<div class="sb-line"></div><div class="sb-fill"></div><button class="sb" type="button" aria-label="Vai in fondo"><span></span></button>';
+document.body.appendChild(rail);
+const fill = rail.querySelector('.sb-fill'), ball = rail.querySelector('.sb'), core = ball.firstElementChild;
+
+const hero = document.querySelector('.hero');
+const hc = hero && hero.querySelector('.container');
+const hl = hero && hero.querySelector('.floating-lanterns');
+
+if (hero) {
+  const w = document.createElement('div');
+  w.className = 'hero-wave';
+  w.innerHTML = '<i></i><i></i>';
+  hero.appendChild(w);
+}
+const place = () => hero && hero.style.setProperty('--rise', hero.offsetHeight + 60 + 'px');
+if (hl && !reduce) {
+  place();
+  for (let i = 0; i < 10; i++) {
+    const s = rnd(9, 24), e = document.createElement('div');
+    e.className = 'lantern2';
+    e.style.cssText = `left:${i * 10 + rnd(0, 7)}%;width:${s}px;height:${s * 1.5}px;--sw:${rnd(-45, 45)}px;animation-duration:${rnd(9, 18)}s;animation-delay:${-rnd(0, 16)}s`;
+    hl.appendChild(e);
+  }
+}
+
+/* ========== PALLINA (molla + rimbalzo) ========== */
+let pos = 0, vel = 0, raf = 0, n = 0, lab = '';
+const range = () => Math.max(document.documentElement.scrollHeight - innerHeight, 0);
+const target = () => { const m = range(); return m > 60 ? Math.min(scrollY / m, 1) * rail.clientHeight : 0; };
+const hit = () => { core.classList.remove('hit'); void core.offsetWidth; core.classList.add('hit'); };
+core.addEventListener('animationend', e => { if (e.animationName === 'sbHit') core.classList.remove('hit'); });
+
+function trail() {
+  if (rail.childElementCount > 40) return;
+  const e = document.createElement('i');
+  e.className = 'sb-tr';
+  e.style.top = pos + 'px';
+  e.style.setProperty('--dx', rnd(-14, 14) + 'px');
+  e.style.setProperty('--dy', (vel > 0 ? -1 : 1) * rnd(10, 30) + 'px');
+  e.addEventListener('animationend', () => e.remove());
+  rail.appendChild(e);
+}
+
+function tick() {
+  const H = rail.clientHeight;
+  vel += (target() - pos) * .1;
+  vel *= .78;
+  pos += vel;
+  if (pos < 0) { pos = 0; if (vel < -2) hit(); vel *= -.4; }
+  else if (pos > H) { pos = H; if (vel > 2) hit(); vel *= -.4; }
+  const s = Math.min(Math.abs(vel) / 16, 1);
+  ball.style.transform = `translateY(${pos}px)`;
+  if (!core.classList.contains('hit')) core.style.transform = `scale(${1 - s * .28},${1 + s * .55})`;
+  fill.style.height = pos + 'px';
+  if (Math.abs(vel) > 4 && ++n % 2 === 0) trail();
+  rail.classList.toggle('off', range() <= 60);
+  const l = scrollY > 200 ? 'Torna su' : 'Vai in fondo';
+  if (l !== lab) { lab = l; ball.setAttribute('aria-label', l); ball.title = l; }
+}
+const loop = () => { tick(); raf = (Math.abs(vel) > .03 || Math.abs(target() - pos) > .3) ? requestAnimationFrame(loop) : 0; };
+const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+ball.addEventListener('click', () => scrollTo({ top: scrollY > 200 ? 0 : range(), behavior: 'smooth' }));
+
+/* ========== SCROLL: progresso + parallasse ========== */
+function onScroll() {
+  const m = range();
+  bar.style.transform = `scaleX(${m > 0 ? Math.min(scrollY / m, 1) : 0})`;
+  if (hc && hl) {
+    const q = Math.min(scrollY / (hero.offsetHeight || 1), 1);
+    hc.style.transform = `translateY(${q * 54}px)`;
+    hc.style.opacity = 1 - q * .85;
+    hl.style.transform = `translateY(${-q * 60}px)`;
+  }
+  kick();
+}
+addEventListener('scroll', onScroll, { passive: true });
+if ('ResizeObserver' in window) new ResizeObserver(kick).observe(document.body);
+
+/* ========== TAB: indicatore elastico ========== */
+const tabs = $('tabs');
+let move = () => {};
+if (tabs) {
+  const ind = document.createElement('span');
+  ind.className = 'tab-ind no-t';
+  ind.setAttribute('aria-hidden', 'true');
+  tabs.prepend(ind);
+  tabs.querySelectorAll('.nav-link').forEach(b => b.setAttribute('role', 'tab'));
+  document.querySelectorAll('#content > .tab-pane').forEach(p => p.setAttribute('role', 'tabpanel'));
+  move = instant => {
+    const a = tabs.querySelector('.nav-link.active');
+    if (!a) return;
+    const r = a.getBoundingClientRect(), t = tabs.getBoundingClientRect();
+    ind.classList.toggle('no-t', !!instant);
+    ind.style.width = r.width + 'px';
+    ind.style.height = r.height + 'px';
+    ind.style.transform = `translate(${r.left - t.left - tabs.clientLeft}px,${r.top - t.top - tabs.clientTop}px)`;
+  };
+  tabs.querySelectorAll('.nav-link').forEach(b => b.addEventListener('shown.bs.tab', () => move()));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move(true));
+  move(true);
+}
+addEventListener('resize', () => { move(true); place(); onScroll(); });
+
+/* ========== SCINTILLE AL TOCCO ========== */
+function burst(x, y, k = 9) {
+  for (let i = 0; i < k; i++) {
+    const e = document.createElement('i'), a = Math.PI * 2 * i / k + Math.random() * .6, d = rnd(26, 60);
+    e.className = 'em2';
+    e.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`;
+    e.addEventListener('animationend', () => e.remove());
+    document.body.appendChild(e);
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if (reduce || !e.target.closest) return;
+  if (e.target.closest('.btn-primary,.btn-maps,.chk,.sb')) burst(e.clientX, e.clientY);
+}, { passive: true });
+
+/* ========== IMMAGINI DI RISERVA ========== */
+const FB = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80';
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i && i.tagName === 'IMG' && !i.dataset.fb) { i.dataset.fb = '1'; i.src = FB; }
+}, true);
+
+/* ========== CONTO ALLA ROVESCIA CHE SALE ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  const d = $('days'), v = parseInt(d && d.textContent, 10);
+  if (reduce || !v) return;
+  const t0 = performance.now();
+  (function f(t) {
+    const k = Math.min((t - t0) / 1400, 1);
+    d.textContent = Math.round(v * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+});
+
+onScroll();
+})();
+</script>
+
 </body>
 </html>
