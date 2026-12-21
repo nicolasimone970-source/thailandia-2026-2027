@@ -621,6 +621,37 @@ if(!sGet(FLAG)){fix(data);sSet(KEY,JSON.stringify(data));sSet(FLAG,'1')}
 Object.assign(TOURS[0],{t:'Bangkok: Capodanno al Gaysorn Urban Resort',s:[['Midnight Bloom, NYE Countdown','Dalle 18:30','Gaysorn Tower, piani 19-20 (BTS Chit Lom). Solo 20+, con passaporto.<br>'+BTN,'Gaysorn Urban Resort Bangkok']]});
 TOURS.forEach(o=>o.h=o.h.replace('MOMO Hotel Chiang Mai',HOTEL.nome));
 document.addEventListener('DOMContentLoaded',()=>$('dashboard').insertAdjacentHTML('afterbegin',`<div class="cx p-4 mb-4"><h5 class="sec mb-1"><i class="fa-solid fa-ticket"></i>Biglietti di Capodanno</h5><p class="small text-muted mb-3">31/12 dalle 18:30, Gaysorn Urban Resort. 5 biglietti a nome Elisa Luisi, ordine 6018 8955 98, totale ฿21.165,98.</p>${BTN}</div>`));
+/* itinerario Bangkok dettagliato */
+const PIANO={
+'29/12':{mattina:'In volo: arrivo a Bangkok dopo pranzo',pomeriggio:'Transfer e check-in al Casa Nithra. Se arriviamo presto (da valutare): aperitivo lungo fiume all’Eagle Nest Bar o al Bar Amorosa',sera:'Chinatown (Yaowarat): passeggiata e cena street food. Se ne abbiamo voglia: Khao San Road (bar, cocktail, musica)'},
+'30/12':{mattina:'Partire presto. Grand Palace e Wat Phra Kaew (Buddha di Smeraldo) → Wat Pho (Buddha sdraiato)',pomeriggio:'Pranzo a Tha Tien → Wat Arun (traghetto) → Wat Paknam Phasi Charoen (Buddha dorato di 69 m, lontano dagli altri templi)',sera:'Cena da Kinnaree by Vanessa WU (prenotato 20/20:30) → se c’è tempo, Soi Cowboy → Tichuca Rooftop con torta e brindisi'},
+'31/12':{mattina:'Khlong Lat Mayom Floating Market: bancarelle gastronomiche, prodotti locali e barche',pomeriggio:'Lebua Sky Bar, State Tower (apre alle 17). Da valutare: Mahanakhon SkyWalk, Talat Noi e Song Wat',sera:'Cena anticipata (in attesa dei ristoranti) → Midnight Bloom NYE, Gaysorn Urban Resort, piani 19-20, 18:30-2:00: DJ, fuochi e countdown'},
+'01/01':{tappa:'Bangkok → Chiang Mai',mattina:'Shopping e ultimi allestimenti natalizi. Centro da scegliere: Siam Paragon, Siam Center, MBK, centralwOrld, One Bangkok, ICONSIAM'}
+};
+const I='https://www.instagram.com/';
+const LINK={
+'29/12':{pomeriggio:[['Eagle Nest Bar',I+'reel/DDuKoFnTa4i/?cnvx=aHhnNWRqamJ3MWp4'],['Bar Amorosa',I+'p/C4ft0RtLWQX/?bqrl=MW00MXBhNmZ2dzk0dA==']],sera:[['Dove mangiare #29',I+'p/Dd3Hn7wGkqA/?img_index=6&evlk=Y2M5cmU4OXFzZ2Fz&utm_source=chatgpt.com'],['Chinatown #27',I+'reel/DHYO6Y_z2p7/?evlk=MXVzYWRlYnU2MmZ2NA=='],['Khao San #32',I+'reel/DF2dXqIhPNC/?jplx=ZTM1YnI4cmV3cmRn&utm_source=chatgpt.com'],['Khao San #34',I+'reel/DVGoT3QE5bp/?jplx=Mnp1OWI4aXVrdHR6&utm_source=chatgpt.com']]},
+'30/12':{pomeriggio:[['Templi #35',I+'reel/DdmRZLfvrRG/?hvrq=aHY0OWdibDBvYnR4']],sera:[['Kinnaree (mappa)','https://maps.app.goo.gl/1FRLPmEvi2W6ETEG9?g_st=ic'],['Soi Cowboy #31',I+'reel/DetMusvzCR_/?bqrl=MXc3Y2czdGUzdzNuYg%3D%3D&utm_source=chatgpt.com'],['Tichuca #39',I+'reel/DEce65RTrcC/?hvrq=ZmN3aXpsaDZib2No']]},
+'31/12':{mattina:[['Mercato #42',I+'reel/DgdT66TtSUo/?gwpx=MWxzMGFvam82OXNyOA%3D%3D&utm_source=chatgpt.com'],['Mercato #43',I+'p/DIqqERqT2Sc/?img_index=4&avpt=MWJ2MXBoZ2E5b3R0cw%3D%3D&utm_source=chatgpt.com']],pomeriggio:[['Lebua #44',I+'reel/DcGNybpu76o/?lqvp=MTBlMXNxbHFwMm95cw=='],['Mahanakhon #45',I+'reel/DeCIA2WxueV/?evlk=cXoxdG1kYmltcng3&utm_source=chatgpt.com'],['Talat Noi #24',I+'p/DdgelUFiFd9/?avpt=MXNzMHh2NHc3OG8xbg==']],sera:[['Midnight Bloom #46',I+'reel/DSuWc8Rj9rK/?knvt=bndiaW5wa2R6a2to&utm_source=chatgpt.com'],['Biglietti','#t']]},
+'01/01':{mattina:[['Mercatini #19',I+'reel/DeRMniwSd7d/?evlk=MXFkc3A5MnltNWpkcg=='],['CentralWorld #36',I+'p/DftfY-BH7hN/?cnvx=czd3NjJscjg4NDR6']]}
+};
+const plan=d=>d.itinerary.forEach(o=>Object.assign(o,PIANO[String(o.data).slice(0,5)]));
+plan(defaults);
+if(!sGet('thaiUpdate2')){plan(data);sSet(KEY,JSON.stringify(data));sSet('thaiUpdate2','1')}
+const base=renderItinerary;
+renderItinerary=function(){
+  base();
+  data.itinerary.forEach((o,i)=>{
+    const L=LINK[String(o.data).slice(0,5)],tr=$('itin').rows[i];
+    if(!L||!tr)return;
+    ['mattina','pomeriggio','sera'].forEach((k,j)=>{
+      if(!L[k])return;
+      const td=tr.cells[3+j];
+      td.innerHTML='<div>'+td.innerHTML+'<div class="mt-1">'+L[k].map(([n,u])=>`<a class="badge bg-light text-dark border text-decoration-none me-1 mb-1" ${u==='#t'?'href="#" onclick="apriBiglietti();return false"':`href="${esc(u)}" target="_blank" rel="noopener"`}>▶ ${n}</a>`).join('')+'</div></div>';
+    });
+  });
+};
+document.addEventListener('DOMContentLoaded',()=>$('itinerario').insertAdjacentHTML('afterbegin','<div class="cx p-4 mb-3"><h5 class="sec mb-2"><i class="fa-solid fa-list-check"></i>Da decidere</h5><ul class="g"><li>31 dicembre: cena anticipata, in attesa delle risposte dei ristoranti.</li><li>1° gennaio: quale centro commerciale visitare.</li></ul></div>'));
 })();
 </script>
 </body>
