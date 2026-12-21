@@ -624,9 +624,9 @@ document.addEventListener('DOMContentLoaded',()=>$('dashboard').insertAdjacentHT
 /* itinerario Bangkok dettagliato */
 const PIANO={
 '29/12':{mattina:'In volo: arrivo a Bangkok dopo pranzo',pomeriggio:'Transfer e check-in al Casa Nithra. Se arriviamo presto (da valutare): aperitivo lungo fiume all’Eagle Nest Bar o al Bar Amorosa',sera:'Chinatown (Yaowarat): passeggiata e cena street food. Se ne abbiamo voglia: Khao San Road (bar, cocktail, musica)'},
-'30/12':{mattina:'Partire presto. Grand Palace e Wat Phra Kaew (Buddha di Smeraldo) → Wat Pho (Buddha sdraiato)',pomeriggio:'Pranzo a Tha Tien → Wat Arun (traghetto) → Wat Paknam Phasi Charoen (Buddha dorato di 69 m, lontano dagli altri templi)',sera:'Cena da Kinnaree by Vanessa WU (prenotato 20/20:30) → se c’è tempo, Soi Cowboy → Tichuca Rooftop con torta e brindisi'},
-'31/12':{mattina:'Khlong Lat Mayom Floating Market: bancarelle gastronomiche, prodotti locali e barche',pomeriggio:'Lebua Sky Bar, State Tower (apre alle 17). Da valutare: Mahanakhon SkyWalk, Talat Noi e Song Wat',sera:'Cena anticipata (in attesa dei ristoranti) → Midnight Bloom NYE, Gaysorn Urban Resort, piani 19-20, 18:30-2:00: DJ, fuochi e countdown'},
-'01/01':{tappa:'Bangkok → Chiang Mai',mattina:'Shopping e ultimi allestimenti natalizi. Centro da scegliere: Siam Paragon, Siam Center, MBK, centralwOrld, One Bangkok, ICONSIAM'}
+'30/12':{mattina:'Partire presto. Grand Palace e Wat Phra Kaew (Buddha di Smeraldo) → Wat Pho (Buddha sdraiato)',pomeriggio:'Pranzo a Tha Tien → Wat Arun (traghetto) → Wat Paknam Phasi Charoen (Buddha dorato di 69 m, lontano dagli altri templi)',sera:'MRT da Bang Phai a Sukhumvit, poi cena da Kinnaree by Vanessa WU (prenotato 20/20:30) → se c’è tempo, Soi Cowboy → Tichuca Rooftop con torta e brindisi'},
+'31/12':{mattina:'Khlong Lat Mayom Floating Market: bancarelle gastronomiche, prodotti locali e barche',pomeriggio:'Song Wat → Talat Noi → Mahanakhon SkyWalk → Lebua Sky Bar (apre alle 17). Se siete in ritardo, saltare il Mahanakhon',sera:'Cena anticipata (in attesa dei ristoranti) → Midnight Bloom NYE, Gaysorn Urban Resort, piani 19-20, 18:30-2:00: DJ, fuochi e countdown'},
+'01/01':{tappa:'Bangkok → Chiang Mai',mattina:'Shopping zona Siam, a piedi: MBK → Siam Center → Siam Paragon → centralwOrld. Alternative in altre zone: ICONSIAM o One Bangkok'}
 };
 const I='https://www.instagram.com/';
 const LINK={
@@ -652,6 +652,65 @@ renderItinerary=function(){
   });
 };
 document.addEventListener('DOMContentLoaded',()=>$('itinerario').insertAdjacentHTML('afterbegin','<div class="cx p-4 mb-3"><h5 class="sec mb-2"><i class="fa-solid fa-list-check"></i>Da decidere</h5><ul class="g"><li>31 dicembre: cena anticipata, in attesa delle risposte dei ristoranti.</li><li>1° gennaio: quale centro commerciale visitare.</li></ul></div>'));
+/* mappe e percorsi */
+if(!sGet('thaiUpdate3')){data.itinerary.forEach(o=>{const d=String(o.data).slice(0,5);if(d==='31/12')o.pomeriggio=PIANO[d].pomeriggio;if(d==='30/12')o.sera=PIANO[d].sera;if(d==='01/01')o.mattina=PIANO[d].mattina});sSet(KEY,JSON.stringify(data));sSet('thaiUpdate3','1')}
+const P=`Eagle Nest=Eagle Nest Rooftop Bar Soi Tha Tian Bangkok
+Amorosa=Amorosa Bar Arun Residence Bangkok
+Yaowarat=Yaowarat Road Chinatown Bangkok
+Khao San=Khao San Road Bangkok
+Casa Nithra=Casa Nithra Bangkok
+Grand Palace=Grand Palace Bangkok
+Wat Pho=Wat Pho Bangkok
+Tha Tien=Tha Tien Bangkok
+Wat Arun=Wat Arun Bangkok
+Wat Paknam=Wat Paknam Phasi Charoen
+Kinnaree=Kinnaree by Vanessa WU Bangkok
+Soi Cowboy=Soi Cowboy Bangkok
+Tichuca=Tichuca Rooftop Bar Bangkok
+Khlong Lat Mayom=Khlong Lat Mayom Floating Market
+Song Wat=Song Wat Road Bangkok
+Talat Noi=Talat Noi Bangkok
+Mahanakhon=Mahanakhon SkyWalk Bangkok
+Lebua=Sky Bar Lebua State Tower Bangkok
+Gaysorn=Gaysorn Urban Resort Bangkok
+MBK=MBK Center Bangkok
+Siam Center=Siam Center Bangkok
+Siam Paragon=Siam Paragon Bangkok
+centralwOrld=CentralWorld Bangkok
+ICONSIAM=ICONSIAM Bangkok
+One Bangkok=One Bangkok Rama 4
+Night Bazaar=Chiang Mai Night Bazaar
+Chedi Luang=Wat Chedi Luang Chiang Mai
+Doi Suthep=Wat Phra That Doi Suthep
+Khao Soi=Khao Soi Chiang Mai Old City
+Tempio Bianco=Wat Rong Khun Chiang Rai
+Tempio Blu=Wat Rong Suea Ten Chiang Rai
+Casa Nera=Baan Dam Museum Chiang Rai
+Patong Beach=Patong Beach Phuket
+Maya Bay=Maya Bay Phi Phi
+Big Buddha=Big Buddha Phuket
+Old Town=Phuket Old Town
+Freedom Beach=Freedom Beach Phuket
+Promthep=Promthep Cape Phuket`.split('\n').map(r=>r.split('='));
+const chip=(u,n)=>`<a class="badge bg-primary-subtle text-primary-emphasis border text-decoration-none me-1 mb-1" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`;
+const base2=renderItinerary;
+renderItinerary=function(){
+  base2();
+  data.itinerary.forEach((o,i)=>{
+    const tr=$('itin').rows[i];if(!tr)return;
+    const d=String(o.data).slice(0,5);
+    ['mattina','pomeriggio','sera'].forEach((k,j)=>{
+      const t=String(o[k]||''),found=P.map(([n,q])=>[t.indexOf(n),n,q]).filter(x=>x[0]>-1).sort((a,b)=>a[0]-b[0]);
+      if(!found.length)return;
+      let h=found.map(([,n,q],x)=>chip(mapsQ(q),(found.length>1?(x+1)+'. ':'')+'📍 '+n)).join('');
+      const r=found.filter(x=>x[0]<(t+'Alternative').indexOf('Alternative')).map(x=>x[2]),e=encodeURIComponent;
+      if(r.length>1&&d+k!=='29/12pomeriggio')h+=chip(`https://www.google.com/maps/dir/?api=1&origin=${e(r[0])}&destination=${e(r[r.length-1])}&waypoints=${e(r.slice(1,-1).join('|'))}&travelmode=${['30/12mattina','01/01mattina'].includes(d+k)?'walking':'driving'}`,'🧭 Percorso');
+      const td=tr.cells[3+j];
+      if(!td.querySelector('div'))td.innerHTML='<div>'+td.innerHTML+'</div>';
+      td.firstElementChild.insertAdjacentHTML('beforeend','<div class="mt-1">'+h+'</div>');
+    });
+  });
+};
 })();
 </script>
 </body>
