@@ -623,10 +623,10 @@ TOURS.forEach(o=>o.h=o.h.replace('MOMO Hotel Chiang Mai',HOTEL.nome));
 document.addEventListener('DOMContentLoaded',()=>$('dashboard').insertAdjacentHTML('afterbegin',`<div class="cx p-4 mb-4"><h5 class="sec mb-1"><i class="fa-solid fa-ticket"></i>Biglietti di Capodanno</h5><p class="small text-muted mb-3">31/12 dalle 18:30, Gaysorn Urban Resort. 5 biglietti a nome Elisa Luisi, ordine 6018 8955 98, totale ฿21.165,98.</p>${BTN}</div>`));
 /* itinerario Bangkok dettagliato */
 const PIANO={
-'29/12':{mattina:'In volo: arrivo a Bangkok dopo pranzo',pomeriggio:'Transfer e check-in al Casa Nithra. Se arriviamo presto (da valutare): aperitivo lungo fiume all’Eagle Nest Bar o al Bar Amorosa',sera:'Chinatown (Yaowarat): passeggiata e cena street food. Se ne abbiamo voglia: Khao San Road (bar, cocktail, musica)'},
-'30/12':{mattina:'Partire presto. Grand Palace e Wat Phra Kaew (Buddha di Smeraldo) → Wat Pho (Buddha sdraiato)',pomeriggio:'Pranzo a Tha Tien → Wat Arun (traghetto) → Wat Paknam Phasi Charoen (Buddha dorato di 69 m, lontano dagli altri templi)',sera:'MRT da Bang Phai a Sukhumvit, poi cena da Kinnaree by Vanessa WU (prenotato 20/20:30) → se c’è tempo, Soi Cowboy → Tichuca Rooftop con torta e brindisi'},
-'31/12':{mattina:'Khlong Lat Mayom Floating Market: bancarelle gastronomiche, prodotti locali e barche',pomeriggio:'Song Wat → Talat Noi → Mahanakhon SkyWalk → Lebua Sky Bar (apre alle 17). Se siete in ritardo, saltare il Mahanakhon',sera:'Cena anticipata (in attesa dei ristoranti) → Midnight Bloom NYE, Gaysorn Urban Resort, piani 19-20, 18:30-2:00: DJ, fuochi e countdown'},
-'01/01':{tappa:'Bangkok → Chiang Mai',mattina:'Shopping zona Siam, a piedi: MBK → Siam Center → Siam Paragon → centralwOrld. Alternative in altre zone: ICONSIAM o One Bangkok'}
+'29/12':{mattina:'In volo: arrivo a Bangkok dopo pranzo',pomeriggio:'Arrivo e transfer → Check-in al Casa Nithra → Aperitivo lungo fiume: Eagle Nest Bar o Bar Amorosa (se arriviamo presto)',sera:'Chinatown, Yaowarat: passeggiata e cena street food → Khao San Road: bar, cocktail e musica (se ne abbiamo voglia)'},
+'30/12':{mattina:'Grand Palace e Wat Phra Kaew, Buddha di Smeraldo (partire presto) → Wat Pho, Buddha sdraiato',pomeriggio:'Pranzo a Tha Tien → Wat Arun, in traghetto → Wat Paknam, Buddha dorato di 69 m',sera:'Kinnaree by Vanessa WU: cena prenotata 20/20:30 (MRT da Bang Phai a Sukhumvit) → Soi Cowboy (se c’è tempo) → Tichuca Rooftop: torta e brindisi'},
+'31/12':{mattina:'Khlong Lat Mayom Floating Market: bancarelle, prodotti locali e barche',pomeriggio:'Song Wat → Talat Noi: vicoli, street art e botteghe → Mahanakhon SkyWalk (saltare se in ritardo) → Lebua Sky Bar, apre alle 17',sera:'Cena anticipata, in attesa dei ristoranti → Gaysorn Urban Resort: Midnight Bloom NYE, piani 19-20, 18:30-2:00, DJ, fuochi e countdown'},
+'01/01':{tappa:'Bangkok → Chiang Mai',mattina:'MBK Center → Siam Center → Siam Paragon → centralwOrld → In alternativa: ICONSIAM o One Bangkok'}
 };
 const I='https://www.instagram.com/';
 const LINK={
@@ -710,6 +710,45 @@ renderItinerary=function(){
       td.firstElementChild.insertAdjacentHTML('beforeend','<div class="mt-1">'+h+'</div>');
     });
   });
+};
+/* itinerario a schede */
+if(!sGet('thaiUpdate4')){plan(data);sSet(KEY,JSON.stringify(data));sSet('thaiUpdate4','1')}
+document.head.insertAdjacentHTML('beforeend',`<style>
+#itinerario>.cx:hover{transform:none}
+.dn{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}.dn button{flex:none}
+.day{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;margin-bottom:18px;overflow:hidden;scroll-margin-top:90px}
+.day.today{box-shadow:0 0 0 3px var(--c)}
+.dh{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#f8fafc}
+.dd{background:var(--c);color:#fff;border-radius:12px;padding:6px;min-width:60px;text-align:center;line-height:1.15}.dd b{display:block;font-size:1.4rem}
+.sl{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:14px;border-top:1px solid var(--line)}
+.tl{list-style:none;margin:0 0 4px;padding:0}
+.tl li{position:relative;margin-left:6px;padding:0 0 12px 20px;border-left:2px solid var(--line);font-size:.92rem}
+.tl li:last-child{border-color:transparent;padding-bottom:4px}
+.tl li::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:767px){.sl{grid-template-columns:1fr}}
+</style>`);
+const wrap=$('itin').closest('div'),box=document.createElement('div');
+wrap.style.display='none';wrap.after(box);
+const find=s=>P.map(([n,q])=>[s.indexOf(n),n,q]).filter(a=>a[0]>-1).sort((a,b)=>a[0]-b[0]);
+const slot=(o,d,k,label)=>{
+  const t=String(o[k]||'').trim();if(!t||t==='-')return'';
+  const li=t.split('→').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const badge=/prenotat|Midnight Bloom/i.test(s)?'<span class="badge bg-success ms-1">Prenotato</span>':/\bse |saltare|alternativa/i.test(s)?'<span class="badge bg-warning text-dark ms-1">Facoltativo</span>':'';
+    const maps=find(s).map(([,n,q])=>chip(n==='Kinnaree'?'https://maps.app.goo.gl/1FRLPmEvi2W6ETEG9?g_st=ic':mapsQ(q),'📍 '+n)).join('');
+    return `<li>${esc(s)}${badge}<div class="mt-1">${maps}</div></li>`;
+  }).join('');
+  const r=find(t.split(/alternativa/i)[0]).map(a=>a[2]),e=encodeURIComponent;
+  let h='';
+  if(r.length>1&&d+k!=='29/12pomeriggio')h+=chip(`https://www.google.com/maps/dir/?api=1&origin=${e(r[0])}&destination=${e(r[r.length-1])}&waypoints=${e(r.slice(1,-1).join('|'))}&travelmode=${['30/12mattina','01/01mattina'].includes(d+k)?'walking':'driving'}`,'🧭 Percorso completo');
+  h+=((LINK[d]||{})[k]||[]).filter(([n])=>!n.includes('mappa')).map(([n,u])=>u==='#t'?'<button type="button" class="btn btn-sm btn-success rounded-pill me-1 mb-1" onclick="apriBiglietti()">🎟 Biglietti</button>':chip(u,'▶ '+n)).join('');
+  return `<div class="sl"><div class="fw-bold text-muted">${label}</div><div><ul class="tl">${li}</ul>${h}</div></div>`;
+};
+renderItinerary=function(){
+  const days=data.itinerary.map((o,i)=>{
+    const d=String(o.data).slice(0,5),[g,m]=d.split('/').map(Number),dt=new Date(m===12?2026:2027,m-1,g),ok=!isNaN(dt);
+    return {o,i,d,g:ok?g:esc(d),w:ok?dt.toLocaleDateString('it-IT',{weekday:'short'}):'',m:ok?dt.toLocaleDateString('it-IT',{month:'short'}):'',c:{Chiang:'#7c3aed',Phuket:'#0369a1'}[String(o.tappa).split(' ')[0]]||'#0d9488'};
+  });
+  box.innerHTML=days.length?'<div class="dn">'+days.map(x=>`<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="$('day${x.i}').scrollIntoView()">${x.g} ${x.m}</button>`).join('')+'</div>'+days.map(x=>`<article class="day ${isToday(x.o.data)?'today':''}" id="day${x.i}" style="--c:${x.c}"><div class="dh"><div class="dd"><small>${x.w}</small><b>${x.g}</b><small>${x.m}</small></div><div class="flex-grow-1"><div class="fw-bold fs-5">${esc(x.o.tappa)}</div><small class="text-muted">${esc(x.o.giorno)} · 🏨 ${esc(x.o.struttura)}</small></div><div class="text-nowrap">${btnE('itinerary',x.i)}</div></div>${slot(x.o,x.d,'mattina','☀️ Mattina')}${slot(x.o,x.d,'pomeriggio','🌤️ Pomeriggio')}${slot(x.o,x.d,'sera','🌙 Sera')}</article>`).join(''):empty('Itinerario vuoto.');
 };
 })();
 </script>
