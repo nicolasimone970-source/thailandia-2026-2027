@@ -199,6 +199,136 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
 .tbl td::before{content:attr(data-label);font-weight:800;color:var(--mut);text-transform:uppercase;font-size:.7rem;text-align:left}
 .tbl td[data-label=Azioni]::before{display:none}}
 </style>
+<style>
+:root{--teal:#0f9489;--ink:#11223a;--line:#e1eaf1}
+body{background:linear-gradient(180deg,#eaf6f7 0,#f6f9fc 440px,#f8fafc 100%)}
+.hero{background:linear-gradient(125deg,#101f38 0%,#164f67 55%,#0c948b 100%);border-radius:0 0 34px 34px;box-shadow:0 20px 42px rgba(16,46,72,.14)}
+.cx,.kpi,.flight-panel{border:1px solid rgba(203,220,228,.8);box-shadow:0 10px 30px rgba(21,52,77,.065);border-radius:22px}
+.cx{transition:box-shadow .2s ease,transform .2s ease}.cx:hover{box-shadow:0 14px 34px rgba(21,52,77,.11)}
+.nav-pills .nav-link{border-radius:14px!important}.sec{letter-spacing:-.025em}
+.flight-panel{background:#fff;padding:24px;margin:0 0 24px}
+.flight-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.flight-panel h3{font-size:1.4rem;font-weight:800;margin:3px 0 5px;color:#11223a}.flight-panel p{margin:0;color:#64748b;font-size:.88rem}
+.eyebrow{color:#0d9488;font-size:.72rem;font-weight:800;letter-spacing:.15em}.flight-badge{border-radius:30px;background:#dff7f1;color:#08796f;padding:8px 15px;font-weight:800;white-space:nowrap}
+.flight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:13px}
+.flight-card{border:1px solid #e2edf2;background:linear-gradient(145deg,#fff,#f6fbfc);border-radius:17px;padding:16px;min-width:0}
+.flight-date{font-size:.82rem;font-weight:800;color:#087c79;border-bottom:1px dashed #cbdde4;padding-bottom:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}.flight-date span{color:#64748b;font-weight:600}
+.flight-route{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:start;gap:8px}.flight-route>div:last-child{text-align:right}.flight-route strong{display:block;font-size:1.45rem;letter-spacing:-.04em;color:#152a43}.flight-route small{display:block;font-size:.76rem;color:#607489;line-height:1.5;overflow-wrap:anywhere}.flight-arrow{text-align:center;color:#0d9488;padding-top:9px}.flight-arrow span{display:block;font-size:.62rem;color:#8294a5}.flight-foot{margin-top:16px!important;line-height:1.6}
+.itinerary-flight summary{cursor:pointer;font-weight:800;color:#126d77;list-style-position:inside}.itinerary-flight .flight-grid{margin-top:18px}
+@media(max-width:600px){.flight-panel{padding:16px}.flight-panel h3{font-size:1.15rem}.flight-panel-head{align-items:flex-start}.flight-badge{font-size:.75rem}}
+</style>
+<style>
+/* Travel Hub visual refresh */
+:root{--ink:#172b42;--teal:#0d9488;--gold:#f6b54a;--line:#e1eaf0}
+body{background:#f4f8fb;color:#223449}
+.hero{position:relative;isolation:isolate;background:linear-gradient(115deg,#10223f 5%,#17496a 55%,#0b8f89 100%);padding-top:62px;padding-bottom:72px;border-radius:0 0 42px 42px;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-60% -20% auto 30%;height:390px;background:radial-gradient(circle,rgba(91,221,212,.26),transparent 70%);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(2.25rem,5vw,4rem);font-weight:800;letter-spacing:-.055em;text-shadow:0 8px 25px rgba(0,0,0,.12)}
+.hero .route{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:30px;padding:8px 17px;display:inline-block;margin-bottom:18px}
+.tabs{background:rgba(255,255,255,.94);border:1px solid #e4edf3;padding:8px;border-radius:22px;box-shadow:0 12px 35px rgba(23,57,77,.08);position:relative;z-index:5;margin-top:-27px;margin-bottom:28px!important}
+.tabs .nav-link{font-weight:700;transition:background .2s,transform .2s;color:#53687a}.tabs .nav-link.active{background:#0e8f88!important;color:#fff!important;box-shadow:0 5px 15px rgba(13,148,136,.22)}
+.cx,.flight-panel{background:#fff;border:1px solid #e3edf2;border-radius:24px;box-shadow:0 8px 28px rgba(24,58,79,.055)}
+.cx:hover{box-shadow:0 12px 32px rgba(24,58,79,.09)}
+.kpi{border-radius:21px!important;box-shadow:0 9px 25px rgba(24,58,79,.07)}
+.sec,.lbl{letter-spacing:-.025em}.sec{font-weight:800!important;color:#17334a}
+.btn-primary{border-radius:12px;box-shadow:0 6px 16px rgba(13,148,136,.15)}
+.flight-panel{margin-top:28px;padding:26px;background:linear-gradient(180deg,#fff 0%,#fafdff 100%)}
+.flight-panel-head{border-bottom:1px solid #e5eef3;padding-bottom:18px}.flight-panel h3{letter-spacing:-.035em}
+.flight-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:15px}
+.flight-card{background:#fff;border:1px solid #dfeaf0;border-radius:19px;padding:18px;box-shadow:0 4px 13px rgba(20,54,73,.035);transition:transform .2s,box-shadow .2s}
+.flight-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(20,54,73,.09)}
+.flight-date{color:#0c817a}.flight-route strong{font-size:1.6rem}.flight-arrow{position:relative}.flight-arrow:before{content:'';position:absolute;top:17px;left:-8px;right:-8px;border-top:1px dashed #bed5dd;z-index:0}.flight-arrow i{position:relative;z-index:1;background:#fff;padding:0 6px}
+.itinerary-flight{margin-top:24px}.itinerary-flight summary{padding:3px 0;font-size:1.05rem}
+.day{border-radius:20px!important;overflow:hidden;box-shadow:0 6px 19px rgba(20,54,73,.055)}
+.timg img{transition:transform .35s}.cx:hover .timg img{transform:scale(1.025)}
+@media(max-width:767px){.hero{padding-top:45px;padding-bottom:56px;border-radius:0 0 28px 28px}.tabs{margin-top:-20px}.flight-panel{padding:17px}.flight-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){.flight-card,.cx,.timg img{transition:none!important}}
+</style>
+<style>
+.arrival-highlight{border:2px solid #0d9488!important;background:linear-gradient(120deg,#edfffa,#fff 50%)!important;box-shadow:0 13px 35px rgba(13,148,136,.17)!important}
+.arrival-highlight .dh{background:linear-gradient(100deg,#e0faf3,#f8fffd)!important}
+.arrival-highlight .dh .fw-bold.fs-5{color:#08786f;font-weight:900!important;font-size:1.38rem!important}
+.arrival-highlight .dh .fw-bold.fs-5:after{content:'ARRIVO ORE 18:55';display:inline-block;vertical-align:middle;margin-left:12px;background:#087e76;color:#fff;padding:5px 10px;border-radius:20px;font-size:.68rem;letter-spacing:.06em;font-weight:800}
+.chiangrai-highlight .dh .fw-bold.fs-5{color:#6d42aa;font-weight:850!important}
+@media(max-width:600px){.arrival-highlight .dh .fw-bold.fs-5:after{display:block;width:max-content;margin:7px 0 0}}
+</style>
+<style id="premium-responsive-design">
+/* Premium travel journal design, desktop and mobile */
+:root{--ink:#17283e;--teal:#008f85;--teal-d:#06746e;--gold:#e9ac4b;--mut:#65788c;--line:#e1eaf1;--r:24px}
+html{scroll-padding-top:100px}body{background:linear-gradient(180deg,#e9f5f6 0,#f4f8fc 380px,#f7f9fc 100%);color:#263a50;line-height:1.55}
+.hero{background:linear-gradient(125deg,#101c36 0%,#173b5c 45%,#087c78 100%);padding:65px 20px 84px;border-radius:0 0 44px 44px;box-shadow:0 18px 55px rgba(18,46,72,.19)}
+.hero:after{content:'';position:absolute;right:-100px;top:-130px;width:470px;height:470px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 145px rgba(255,255,255,.018);pointer-events:none}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.6rem);letter-spacing:-.065em;line-height:1.07;margin-bottom:16px}
+.hero .dates{font-size:1rem;color:#e2f5f3}.hero .route{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.25);padding:8px 17px;border-radius:50px;letter-spacing:.025em}
+.tabs{position:sticky;top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:900px;margin:-36px auto 32px!important;padding:9px;gap:6px;border-radius:24px;background:rgba(255,255,255,.95);box-shadow:0 18px 45px rgba(25,59,81,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:50}
+.tabs .nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:56px;border-radius:16px!important;font-size:.76rem;letter-spacing:.01em;color:#607589}
+.tabs .nav-link i{font-size:1.15rem}.tabs .nav-link.active{background:linear-gradient(135deg,#078f87,#0c716d)!important;box-shadow:0 8px 18px rgba(5,130,122,.26)}
+.tab-pane>.cx,.tab-pane>.row,.tab-pane>.flight-panel{margin-bottom:22px}
+.cx,.flight-panel,.conv{border-radius:24px!important;box-shadow:0 10px 34px rgba(23,57,82,.07)!important;border:1px solid #e2edf2!important}
+.cx:hover{transform:none;box-shadow:0 14px 38px rgba(23,57,82,.1)!important}
+.sec{font-size:1.25rem;font-weight:850!important;letter-spacing:-.035em;color:#15334c}.lbl{font-weight:800;letter-spacing:.01em}
+.kpi{border-radius:20px!important;min-height:125px;box-shadow:0 9px 26px rgba(23,57,82,.08)!important}
+.btn{transition:background .2s,box-shadow .2s}.btn-primary{background:#087f78;border-color:#087f78}.btn-primary:hover{background:#066e68;border-color:#066e68;transform:none}
+.btn:focus-visible,.nav-link:focus-visible,summary:focus-visible{outline:3px solid #f2b84d!important;outline-offset:3px}
+.day{border:1px solid #dfe9f0!important;border-left:5px solid var(--c)!important;background:#fff;border-radius:22px!important;box-shadow:0 9px 28px rgba(19,52,77,.065)!important;scroll-margin-top:110px}
+.dh{padding:18px 20px!important;background:linear-gradient(110deg,#f1f8fa,#fff)!important;gap:16px}.dh .fw-bold.fs-5{font-size:1.2rem!important;letter-spacing:-.035em}.sl{padding:17px 20px!important;border-color:#edf1f5!important;line-height:1.65}.sl .fw-bold.text-muted{color:#087f79!important;font-size:.83rem;letter-spacing:.03em;text-transform:uppercase}
+.dn{padding:3px 2px 15px;gap:8px;scrollbar-width:thin}.dn button{min-height:38px;padding:7px 14px;border-color:#d6e6eb;color:#315469;background:#fff;font-weight:750}
+.flight-panel{background:#fff!important}.flight-card{border-radius:19px!important}.flight-date{font-weight:800}.flight-route strong{font-variant-numeric:tabular-nums}
+.timg{overflow:hidden}.timg img{object-fit:cover}.spot{border-color:#edf2f5!important}
+.form-control,.form-select{border-radius:12px;min-height:43px;border-color:#d5e3e9}
+.badge,.pill{letter-spacing:.01em}.btn-maps{border-radius:13px!important}
+/* Make dashboard sections breathe without changing their order */
+#dashboard>.row{row-gap:10px}#esperienze .cx{overflow:hidden}#esperienze .cx .p-4{padding:24px!important}
+@media(min-width:992px){#esperienze .row{row-gap:24px}.flight-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767.98px){
+  html{scroll-padding-top:22px}body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;font-size:15px}
+  .hero{padding:44px 16px 58px;border-radius:0 0 30px 30px}.hero h1{font-size:clamp(2.4rem,10vw,3.5rem);margin-bottom:12px}.hero .dates{font-size:.88rem}.hero .route{font-size:.76rem;max-width:100%}
+  .container.mb-5{padding-left:14px;padding-right:14px}.tabs{position:fixed;top:auto;bottom:calc(9px + env(safe-area-inset-bottom,0px));left:10px;right:10px;width:auto;max-width:none;margin:0!important;padding:7px;gap:3px;border-radius:23px;box-shadow:0 8px 40px rgba(13,37,61,.25);border:1px solid rgba(219,232,239,.95);z-index:100}
+  .tabs .nav-link{min-height:56px;padding:7px 1px!important;font-size:.65rem;line-height:1.15;gap:5px;border-radius:16px!important;white-space:normal}
+  .tabs .nav-link i{font-size:1.23rem}.tabs .nav-link.active{transform:none}
+  #content{margin-top:24px}.tab-pane>.cx,.tab-pane>.row,.tab-pane>.flight-panel{margin-bottom:17px}
+  .cx,.flight-panel,.conv{border-radius:19px!important}.cx.p-4,.cx.p-3,.cx.p-3.p-md-4{padding:18px!important}
+  .sec{font-size:1.1rem}.kpi{min-height:116px}.row.g-4{--bs-gutter-x:14px;--bs-gutter-y:14px}
+  .day{border-radius:18px!important;margin-bottom:14px}.dh{padding:14px!important;gap:10px;align-items:flex-start}.dh .dd{flex:none}.dh .fw-bold.fs-5{font-size:1.08rem!important;line-height:1.3}.dh small{font-size:.73rem}.dh .text-nowrap{align-self:flex-start}
+  .sl{display:block!important;padding:14px 16px!important}.sl .fw-bold.text-muted{margin-bottom:7px;font-size:.76rem}.sl ul{margin-bottom:7px}.sl .badge{white-space:normal;text-align:left;line-height:1.45;padding:7px 10px;margin:3px 3px 3px 0}
+  .dn{margin:0 -2px 8px;padding-bottom:10px}.dn button{min-height:42px;font-size:.79rem}
+  .flight-panel{padding:18px!important}.flight-panel-head{gap:10px}.flight-panel h3{font-size:1.13rem}.flight-badge{font-size:.72rem;padding:7px 11px}.flight-grid{grid-template-columns:1fr}.flight-card{padding:17px}.flight-route strong{font-size:1.45rem}
+  #esperienze .cx .p-4{padding:19px!important}#esperienze h5{font-size:1.1rem}.spot{padding-top:12px;padding-bottom:12px}
+  .btn,.btn-sm{min-height:38px}.btn-primary,.btn-maps{min-height:43px}
+  .arrival-highlight .dh .fw-bold.fs-5:after{font-size:.61rem;line-height:1.3;white-space:normal}
+}
+@media(max-width:370px){.tabs .nav-link{font-size:.59rem}.tabs .nav-link i{font-size:1.12rem}.dh{flex-wrap:wrap}.dh .text-nowrap{margin-left:auto}.flight-panel-head{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="map-fx-polish">
+.travel-map-wrap{background:#fff;border:1px solid #dfebf1;border-radius:24px;padding:23px;box-shadow:0 12px 34px rgba(21,58,79,.075);margin:25px 0}
+.map-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.map-heading h3{font-size:1.38rem;font-weight:850;letter-spacing:-.04em;color:#16334b;margin:0}.map-heading p{margin:5px 0 0;color:#65788c;font-size:.86rem}
+.map-controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.map-filter{border:1px solid #d7e7e9;background:#fff;color:#34596c;border-radius:25px;padding:9px 15px;min-height:40px;font-size:.82rem;font-weight:750}.map-filter[aria-pressed="true"]{background:#087f78;color:#fff;border-color:#087f78}.map-filter:focus-visible{outline:3px solid #e9ac4b;outline-offset:2px}
+#tripMap{height:390px;width:100%;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#e6f5f1,#e9f0f9);z-index:1}.map-fallback{padding:25px;text-align:center;color:#425c6c;line-height:1.7}
+.map-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.map-links a{font-size:.78rem;border:1px solid #dce9ed;padding:7px 12px;border-radius:24px;color:#087f78;text-decoration:none;background:#f7fbfc;font-weight:750}
+.map-legend{color:#637a89;font-size:.77rem;margin-top:11px;line-height:1.55}.map-marker{width:28px;height:28px;border-radius:50%;background:#0b9389;border:3px solid #fff;box-shadow:0 2px 11px rgba(7,57,67,.3);color:#fff;text-align:center;line-height:22px;font-weight:900;font-size:12px}.map-marker.tour{background:#e6a43f}.leaflet-popup-content{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.5}.leaflet-popup-content b{color:#16334b}
+#fxRateLabel{font-weight:800;color:#fff}#fxStatus{font-size:.78rem;color:#d4eee9}.conv .form-control{font-size:1.12rem;font-weight:800}
+@media(max-width:767px){.travel-map-wrap{padding:16px;border-radius:19px}.map-heading h3{font-size:1.16rem}#tripMap{height:330px}.map-filter{padding:8px 12px;font-size:.77rem}.map-links a{flex:1;text-align:center}}
+</style>
+<style id="google-maps-style">
+.google-map-frame{height:390px!important;padding:0!important;background:#f0f5f7!important;border:1px solid #dbe8ed;border-radius:18px;overflow:hidden}
+.google-map-frame iframe{width:100%;height:100%;display:block;border:0;background:#eef5f7}
+.map-locations{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.map-place{background:#f4faf9;border:1px solid #d5e9e7;border-radius:24px;padding:9px 14px;color:#1e6570;font-size:.82rem;font-weight:750;min-height:40px}
+.map-place[aria-pressed="true"]{background:#e0f5ef;border-color:#0c8e84;color:#056c66;box-shadow:inset 0 0 0 1px #0c8e84}
+.map-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+#mapSelection{font-weight:850;color:#1c4057}#mapOpenExternal{display:inline-block;background:#0b827b;color:#fff;text-decoration:none;border-radius:14px;padding:10px 16px;font-weight:800;font-size:.85rem}
+#mapOpenExternal:focus-visible,.map-place:focus-visible{outline:3px solid #e9ac4b;outline-offset:2px}
+@media(max-width:767px){.google-map-frame{height:330px!important}.map-place{padding:8px 12px;font-size:.77rem}.map-actions{align-items:stretch}#mapOpenExternal{text-align:center}}
+</style>
+<style id="map-tab-bookings">
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:1020px}
+#mapTabContent .travel-map-wrap{margin-top:0}.map-toolbar{display:grid;grid-template-columns:90px minmax(100px,1fr) 90px minmax(100px,1fr);align-items:center;gap:10px;margin-bottom:18px}.map-toolbar label{font-size:.82rem;font-weight:800;color:#38576c}.map-toolbar #mapSearch{grid-column:2 / -1}
+.map-layout{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:18px}.map-results{background:#f8fbfc;border:1px solid #e2edf1;border-radius:17px;padding:13px;min-width:0}.map-count{font-weight:850;color:#31546a;margin-bottom:10px}.map-list{max-height:550px;overflow:auto;display:flex;flex-direction:column;gap:7px}.map-list .map-place{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border-radius:13px;min-height:52px}.map-day{color:#087f78;font-size:.76rem;font-weight:900;white-space:nowrap}.map-name{flex:1;overflow-wrap:anywhere}.map-type{font-size:.72rem;color:#668091;white-space:nowrap}.map-view{min-width:0}.map-view .google-map-frame{height:480px!important}
+.booking-detail{padding:16px 20px 22px;border-top:1px solid #e3edf2;background:linear-gradient(180deg,#f8fdfb,#fff)}.booking-confirmed{display:inline-block;background:#ddf7e9;color:#11724d;font-size:.75rem;font-weight:850;border-radius:30px;padding:6px 12px;margin-bottom:13px}.booking-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}.booking-rows div{min-width:0}.booking-rows small{display:block;color:#667d8b;font-size:.7rem}.booking-rows b{font-size:.84rem;color:#183a50;overflow-wrap:anywhere}.booking-detail details{margin-top:14px;border-top:1px dashed #d5e6e8;padding-top:12px}.booking-detail summary{font-weight:800;color:#0c7b73;cursor:pointer}.booking-detail p{font-size:.81rem;line-height:1.6;margin:9px 0;color:#425c6c}
+@media(max-width:767.98px){.tabs .nav-link{font-size:.58rem!important;padding:6px 0!important}.tabs .nav-link i{font-size:1.12rem!important}.map-toolbar{grid-template-columns:75px 1fr;gap:9px}.map-toolbar #mapSearch{grid-column:2}.map-layout{grid-template-columns:1fr}.map-list{max-height:280px}.map-view .google-map-frame{height:330px!important}.map-list .map-place{min-height:46px}.booking-detail{padding:15px}.booking-rows{gap:10px}}
+@media(max-width:365px){.tabs .nav-link{font-size:.53rem!important}.map-type{font-size:.65rem}}
+</style>
 </head>
 <body>
 
@@ -224,7 +354,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
   <div class="container">
     <div class="route"><i class="fa-solid fa-location-dot me-1"></i>Bangkok → Chiang Mai → Phuket</div>
     <h1>Thailandia Trip</h1>
-    <div class="dates"><i class="fa-regular fa-calendar-check me-1"></i>28 dicembre 2026 – 8 gennaio 2027</div>
+    <div class="dates"><i class="fa-regular fa-calendar-check me-1"></i>28 dicembre 2026 – 9 gennaio 2027</div>
     <div class="count" aria-live="polite"><b id="days">–</b><span id="label">giorni alla partenza</span></div>
   </div>
 </header>
@@ -233,6 +363,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
   <ul class="nav nav-pills tabs" id="tabs" role="tablist">
     <li role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dashboard" type="button"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#itinerario" type="button"><i class="fa-solid fa-route"></i><span>Itinerario</span></button></li>
+    <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#mappa" type="button"><i class="fa-solid fa-map-location-dot"></i><span>Mappa</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#alloggi" type="button"><i class="fa-solid fa-hotel"></i><span>Hotel</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#esperienze" type="button"><i class="fa-solid fa-icons"></i><span>Tour</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#info" type="button"><i class="fa-solid fa-circle-info"></i><span>Guida</span></button></li>
@@ -250,7 +381,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
       <div class="row g-4 mb-4">
         <div class="col-md-6"><div class="conv">
           <div class="d-flex justify-content-between align-items-center mb-2"><h5 class="fw-bold mb-0"><i class="fa-solid fa-calculator me-2" style="color:var(--gold)"></i>Convertitore</h5><span class="badge bg-warning text-dark">EUR ⇄ THB</span></div>
-          <p class="small text-white-50">Cambio indicativo: 1 € ≈ 37 THB.</p>
+          <p class="small text-white-50"><span id="fxRateLabel">Tasso BCE 22/12/2026: 1 € = 36,448 THB</span><br><span id="fxStatus">Aggiornamento automatico quando online</span></p>
           <div class="row g-2">
             <div class="col-6"><label class="form-label small fw-bold text-white-50" for="eur">Euro (€)</label><input type="number" id="eur" class="form-control" value="100" min="0" step="any" oninput="conv('e')"></div>
             <div class="col-6"><label class="form-label small fw-bold text-white-50" for="thb">Baht (THB)</label><input type="number" id="thb" class="form-control fw-bold" style="color:#fcd34d" min="0" step="any" oninput="conv('t')"></div>
@@ -289,6 +420,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
         <div style="overflow-x:auto"><table class="table tbl mb-0"><thead><tr><th>Giorno</th><th>Data</th><th>Tappa</th><th>Mattina</th><th>Pomeriggio</th><th>Sera</th><th>Struttura</th><th class="text-end">Azioni</th></tr></thead><tbody id="itin"></tbody></table></div>
       </div>
     </div>
+
+    <!-- MAPPA DEDICATA -->
+    <div class="tab-pane fade" id="mappa"><div id="mapTabContent"></div></div>
 
     <!-- HOTEL -->
     <div class="tab-pane fade" id="alloggi">
@@ -335,7 +469,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-const KEY='thailandTripDataV4',CK='thailandTripChecklistV4',TK='thailandTripActiveTab',RATE=37;
+const KEY='thailandTripDataV4',CK='thailandTripChecklistV4',TK='thailandTripActiveTab';let RATE=36.448;
 const START=new Date(2026,11,28),END=new Date(2027,0,8),DAY=864e5;
 const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 const FALL=U('1566073771259-6a8506099945');
@@ -359,10 +493,10 @@ itinerary:[
 ['Giorno 2','30/12','Bangkok','Grande Palazzo Reale','Wat Pho (Buddha Sdraiato)','Street food tour a Chinatown','Casa Nithra'],
 ['Giorno 3','31/12','Bangkok','Shopping IconSiam / MBK','Relax & preparazione Capodanno','🎆 Rooftop Party Capodanno','Casa Nithra'],
 ['Giorno 4','01/01','Chiang Mai','Relax post-Capodanno','Volo per Chiang Mai & check-in','Centro storico & Night Bazaar','MOMO Hotel'],
-['Giorno 5','02/01','Chiang Rai','06:45 incontro al Burger King Thapae, Hotel M Chiang Mai → 07:00 partenza tour Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen (italiano, 12,5 ore)','Tour Chiang Rai e tribù Karen in corso','Rientro previsto intorno alle 19:30 · 5 adulti · 174,60 € · Biglietti dopo pagamento del 30/12/2026','MOMO Hotel'],
-['Giorno 6','03/01','Chiang Mai','Giornata libera a Chiang Mai','Visite e relax a scelta','Cena libera','MOMO Hotel'],
+['Giorno 5','02/01','Chiang Mai','Wat Chedi Luang','Tempio Doi Suthep (panoramico)','Cena tipica Khao Soi','MOMO Hotel'],
+['Giorno 6','03/01','Chiang Rai','Tempio Bianco (Wat Rong Khun)','Tempio Blu & Casa Nera','Rientro a Chiang Mai','MOMO Hotel'],
 ['Giorno 7','04/01','Phuket','Check-out & volo per Phuket','Check-in resort & Patong Beach','Passeggiata & cena di pesce','Patong Paragon'],
-['Giorno 8','05/01','Phuket','11:15 incontro al Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Phuket 83110 → 11:30 happy hour con gli elefanti, da nutrire e portare sotto la pioggia','Attività fino alle 12:30 · 5 adulti · Inglese · 218,45 € · Biglietti dopo pagamento del 02/01/2027','Cena a Patong','Patong Paragon'],
+['Giorno 8','05/01','Phuket','⛵ Tour in barca Isole Phi Phi','Maya Bay & snorkeling','Cena a Patong','Patong Paragon'],
 ['Giorno 9','06/01','Phuket','Phuket Big Buddha','Phuket Old Town','Cocktail al tramonto in spiaggia','Patong Paragon'],
 ['Giorno 10','07/01','Phuket','Relax Freedom Beach','Tramonto a Promthep Cape',"Cena d'arrivederci",'Patong Paragon'],
 ['Giorno 11','08/01','Phuket','Check-out & ultimi acquisti','Trasferimento aeroporto','✈️ Volo di rientro in Italia','-']
@@ -378,15 +512,11 @@ itinerary:{name:'giorno',req:['giorno','data','tappa'],f:[['giorno','Giorno','te
 hotels:{name:'hotel',req:['nome','citta','date','quotaSingola','totaleGruppo'],f:[['nome','Nome struttura','text'],['citta','Città e notti','text'],['date','Date soggiorno','text'],['quotaSingola','Quota singola (€)','number'],['totaleGruppo','Totale gruppo (€)','number'],['saldo','Stato saldo / note','text'],['maps','Link Google Maps','url'],['img','URL foto copertina','url']]}
 };
 const TOURS=[
-{img:'1514525253161-7a46d19cd819',tag:'31 Dicembre · dalle 18:30',t:'Bangkok: Capodanno al Gaysorn Urban Resort',ic:'champagne-glasses',h:'Casa Nithra Bangkok',s:[['Midnight Bloom, NYE Countdown','31/12 · dalle 18:30','Gaysorn Tower, piani 19-20 (BTS Chit Lom). Solo 20+, con passaporto.','Gaysorn Urban Resort Bangkok']]},
-{img:'1563492065599-3520f775eeed',tag:'2 Gennaio · ore 07:00',t:'Chiang Mai: Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen',ic:'landmark',h:'Chiang Mai',s:[
-['Tour Chiang Rai e tribù Karen','07:00 · 12,5 ore','5 adulti (13–99 anni) · Guida in italiano · Totale 174,60 €. Biglietti elettronici disponibili dopo elaborazione del pagamento prevista il 30/12/2026.','Burger King Thapae Hotel M Chiang Mai'],
-['Punto di incontro','Presentarsi alle 06:45','Burger King Thapae presso Hotel M Chiang Mai, 2, 6 Rachadamnoen Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200, Thailand.','2, 6 Rachadamnoen Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200, Thailand']]},
-{img:'1557050543-4d5f4e07ef46',tag:'5 Gennaio · ore 11:30',t:'Phuket: Happy hour con gli elefanti, da nutrire e portare sotto la pioggia',ic:'paw',h:'Patong Paragon',s:[
-['Lily Elephant Camp','11:30 · 1 ora','5 adulti (11–99 anni) · Inglese · Totale 218,45 €. Biglietti elettronici disponibili dopo elaborazione del pagamento prevista il 02/01/2027.','Lily Elephant Camp Phuket'],
-['Punto di incontro','Presentarsi alle 11:15','143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Chang Wat Phuket 83110, Thailand. Su Google Maps: Lily Elephant Camp. Link: https://g.co/kgs/zkVuX1S','Lily Elephant Camp Phuket']]}]
-
-const FACTS=[['Fuso orario','+6 ore',"rispetto all'Italia (ora solare)"],['Valuta','Baht (THB)','1 € ≈ 37 THB, indicativo'],['Corrente','230 V','prese A, B, C, F, O: porta un adattatore'],['Polizia turistica','1155','parlano inglese']];
+{img:'1514525253161-7a46d19cd819',tag:'31 Dicembre',t:'Bangkok: Rooftop di Capodanno',ic:'champagne-glasses',h:'Casa Nithra Bangkok',s:[['Midnight Bloom, NYE Countdown','18:30','Gaysorn Tower, piani 19-20. Biglietti per 5 persone.','Gaysorn Urban Resort Bangkok']]},
+{img:'1563492065599-3520f775eeed',tag:'2 Gennaio · 07:00',t:'Chiang Rai: Templi Bianco, Blu e Rosso e tribù Karen',ic:'landmark',h:'Chiang Mai',s:[['Tour guidato','12,5 ore','5 adulti · Italiano · 174,60 € · Biglietti disponibili dopo il pagamento previsto il 30/12/2026.','Chiang Rai'],['Ritrovo alle 06:45','15 minuti prima','Burger King Thapae, Hotel M Chiang Mai, 2, 6 Rachadamnoen Rd, Tambon Si Phum, Chiang Mai 50200.','Hotel M Chiang Mai']]},
+{img:'1557050543-4d5f4e07ef46',tag:'5 Gennaio · 11:30',t:'Phuket: Happy hour con gli elefanti',ic:'paw',h:'Patong Paragon',s:[['Lily Elephant Camp','1 ora','5 adulti · Inglese · 218,45 € · Nutrire gli elefanti e portarli sotto la pioggia. Biglietti dopo il pagamento previsto il 02/01/2027.','Lily Elephant Camp Phuket'],['Ritrovo alle 11:15','15 minuti prima','143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Phuket 83110. Link: https://g.co/kgs/zkVuX1S','Lily Elephant Camp Phuket']]}
+];
+const FACTS=[['Fuso orario','+6 ore',"rispetto all'Italia (ora solare)"],['Valuta','Baht (THB)','Cambio EUR/THB aggiornabile online'],['Corrente','230 V','prese A, B, C, F, O: porta un adattatore'],['Polizia turistica','1155','parlano inglese']];
 const CLIMATE=[['Bangkok','23–32 °C','Stagione secca e meno afosa. Ideale per camminare, ma il sole di mezzogiorno è forte.'],['Chiang Mai','14–29 °C','Giornate piacevoli ma mattine e sere fresche, ancora di più a Doi Suthep: porta una felpa. L\'aria peggiora di solito da febbraio.'],['Phuket','24–32 °C','Alta stagione: mare calmo e cielo per lo più sereno. Qualche breve acquazzone è possibile.']];
 const GUIDE=[
 ['passport','Ingresso e documenti',[
@@ -468,7 +598,7 @@ $(id+'t').textContent=Math.round(d.current.temperature_2m)+'°C';$(id+'c').textC
 
 // ===== CONVERTITORE =====
 function conv(s){const e=$('eur'),t=$('thb');
-if(s==='e'){const v=parseFloat(e.value)||0;t.value=v?Math.round(v*RATE):''}
+if(s==='e'){const v=parseFloat(e.value)||0;t.value=v?(v*RATE).toFixed(2):''}
 else{const v=parseFloat(t.value)||0;e.value=v?(v/RATE).toFixed(2):''}}
 
 // ===== RENDER CON CAROSELLO DI FOTO =====
@@ -621,16 +751,84 @@ const LINK={
 const plan=d=>d.itinerary.forEach(o=>Object.assign(o,PIANO[String(o.data).slice(0,5)]));
 plan(defaults);
 if(!sGet('thaiUpdate2')){plan(data);sSet(KEY,JSON.stringify(data));sSet('thaiUpdate2','1')}
-const TOUR_UPDATE='thaiToursJan2027v1';
-if(!sGet(TOUR_UPDATE)){
-  const updates={
-    '02/01':{tappa:'Chiang Mai',mattina:'06:45 incontro al Burger King Thapae (Hotel M Chiang Mai), 2, 6 Rachadamnoen Rd → 07:00 tour Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen',pomeriggio:'Tour Chiang Rai e tribù Karen · 5 adulti · Italiano · 12,5 ore',sera:'Rientro indicativo alle 19:30 · Totale 174,60 € · Biglietti dopo pagamento del 30/12/2026'},
-    '03/01':{tappa:'Chiang Mai',mattina:'Giornata libera a Chiang Mai',pomeriggio:'Visite e relax a scelta',sera:'Cena libera'},
-    '05/01':{tappa:'Phuket',mattina:'11:15 incontro al Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Phuket 83110 → 11:30 happy hour con gli elefanti, da nutrire e portare sotto la pioggia',pomeriggio:'Attività fino alle 12:30 · 5 adulti · Inglese · 1 ora · Totale 218,45 € · Biglietti dopo pagamento del 02/01/2027',sera:'Cena a Patong'}
-  };
-  data.itinerary.forEach(o=>{const change=updates[String(o.data).slice(0,5)];if(change)Object.assign(o,change)});
-  sSet(KEY,JSON.stringify(data));sSet(TOUR_UPDATE,'1');
+
+const FLIGHT_LEGS=[
+{date:'28 dic 2026',from:'Milano (MXP)',to:'Taipei (TPE)',dep:'11:00',arr:'06:10',arrDate:'29 dic',airline:'Compagnia non indicata',number:''},
+{date:'29 dic 2026',from:'Taipei (TPE)',to:'Bangkok (BKK)',dep:'07:40',arr:'10:45',arrDate:'29 dic',airline:'Compagnia non indicata',number:''},
+{date:'1 gen 2027',from:'Bangkok Don Mueang (DMK)',to:'Chiang Mai (CNX)',dep:'17:40',arr:'18:55',arrDate:'1 gen',airline:'Nok Air · NOK MAX',number:'DD136'},
+{date:'4 gen 2027',from:'Chiang Mai (CNX)',to:'Bangkok Don Mueang (DMK)',dep:'11:15',arr:'12:30',arrDate:'4 gen',airline:'Nok Air · NOK MAX',number:'DD127'},
+{date:'4 gen 2027',from:'Bangkok Don Mueang (DMK)',to:'Phuket (HKT)',dep:'13:45',arr:'15:15',arrDate:'4 gen',airline:'Nok Air · NOK MAX',number:'DD530'},
+{date:'8 gen 2027',from:'Phuket (HKT)',to:'Jeddah (JED)',dep:'23:55',arr:'04:55',arrDate:'9 gen',airline:'Saudia',number:'SV853'},
+{date:'9 gen 2027',from:'Jeddah (JED)',to:'Milano (aeroporto non indicato)',dep:'09:55',arr:'13:40',arrDate:'9 gen',airline:'Compagnia non indicata',number:''}
+];
+const FLIGHT_DAY={
+'29/12':{mattina:'✈️ 06:10 arrivo a Taipei → 07:40 volo per Bangkok → 10:45 arrivo a Bangkok (BKK)'},
+'01/01':{pomeriggio:'✈️ Nok Air DD136 · Bangkok Don Mueang 17:40 → Chiang Mai 18:55 · NOK MAX'},
+'02/01':{mattina:'🛕 06:45 ritrovo Burger King Thapae, Hotel M Chiang Mai → 07:00 tour Chiang Rai: Templi Bianco, Blu e Rosso e tribù Karen',pomeriggio:'Tour in italiano, 12,5 ore · 5 adulti · 174,60 €',sera:'Rientro indicativo intorno alle 19:30'},
+'03/01':{tappa:'Chiang Mai',mattina:'Giornata libera a Chiang Mai',pomeriggio:'Relax e visite a scelta',sera:'Cena libera'},
+'04/01':{mattina:'✈️ Nok Air DD127 · Chiang Mai 11:15 → Bangkok Don Mueang 12:30',pomeriggio:'✈️ Nok Air DD530 · Bangkok Don Mueang 13:45 → Phuket 15:15 · Check-in resort'},
+'05/01':{mattina:'🐘 11:15 ritrovo Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang → 11:30 happy hour con gli elefanti',pomeriggio:'Attività fino alle 12:30 · 5 adulti · Inglese · 218,45 €',sera:'Cena a Patong'},
+'08/01':{sera:'✈️ 23:55 partenza Phuket (HKT) → Jeddah (JED), Saudia SV853 · arrivo 9 gennaio ore 04:55'}
+};
+const flightUpdateKey='thaiFlightRefreshDec2026v2';
+if(!sGet(flightUpdateKey)){
+  data.itinerary.forEach(d=>{const u=FLIGHT_DAY[String(d.data).slice(0,5)];if(u)Object.assign(d,u)});
+  const last=data.itinerary.find(d=>String(d.data).startsWith('09/01'));
+  if(!last)data.itinerary.push({giorno:'Giorno 12',data:'09/01',tappa:'Jeddah → Milano',mattina:'✈️ 04:55 arrivo a Jeddah → 09:55 partenza per Milano',pomeriggio:'✈️ 13:40 arrivo a Milano',sera:'Rientro a casa',struttura:'-'});
+  sSet(KEY,JSON.stringify(data));sSet(flightUpdateKey,'1');
 }
+function flightCards(){return FLIGHT_LEGS.map(f=>`<article class="flight-card"><div class="flight-date">${f.date} <span>${f.airline}${f.number?' · '+f.number:''}</span></div><div class="flight-route"><div><strong>${f.dep}</strong><small>${f.from}</small></div><div class="flight-arrow"><i class="fa-solid fa-plane"></i><span>Volo</span></div><div><strong>${f.arr}</strong><small>${f.to}<br>Arrivo ${f.arrDate}</small></div></div></article>`).join('')}
+document.addEventListener('DOMContentLoaded',()=>{
+  const dash=$('dashboard');if(dash)dash.insertAdjacentHTML('beforeend',`<section class="flight-panel"><div class="flight-panel-head"><div><span class="eyebrow">IL TUO VIAGGIO</span><h3>✈️ Tutti i voli, a colpo d'occhio</h3><p>7 tratte · 28 dicembre 2026 – 9 gennaio 2027 · Orari locali</p></div><span class="flight-badge">7 voli</span></div><div class="flight-grid">${flightCards()}</div><p class="flight-foot">Scali: Taipei 1 h 30 min · Bangkok Don Mueang 1 h 15 min · Jeddah 5 h. Verifica tempi di transito e documenti con le compagnie.</p></section>`);
+  const it=$('itinerario');if(it)it.insertAdjacentHTML('beforeend',`<details class="flight-panel itinerary-flight"><summary>✈️ Apri il riepilogo completo dei 7 voli</summary><div class="flight-grid">${flightCards()}</div></details>`);
+});
+
+// Aggiornamento puntuale delle tappe, applicato anche ai dati salvati nel browser.
+const cityFixKey='thaiCityFixJan2027v1';
+function fixCityDays(){
+  data.itinerary.forEach(d=>{
+    const date=String(d.data).slice(0,5);
+    if(date==='01/01'){
+      d.tappa='✈️ Arrivo a Chiang Mai';
+      d.pomeriggio='✈️ VOLO NOK AIR DD136 · Bangkok Don Mueang (DMK) 17:40 → Chiang Mai (CNX) 18:55 · NOK MAX';
+      d.sera='📍 ARRIVO A CHIANG MAI ORE 18:55 · Trasferimento e check-in in hotel → Cena e prima serata a Chiang Mai';
+    }
+    if(date==='02/01'){
+      d.tappa='Chiang Rai';
+      d.mattina='🛕 CHIANG RAI · Ritrovo 06:45 al Burger King Thapae, Hotel M Chiang Mai → Partenza tour alle 07:00';
+      d.pomeriggio='Templi Bianco, Blu e Rosso e tribù Karen · Tour guidato in italiano · 12,5 ore · 5 adulti · 174,60 €';
+      d.sera='Rientro previsto a Chiang Mai intorno alle 19:30 · Pernottamento a Chiang Mai';
+    }
+  });
+}
+if(!sGet(cityFixKey)){fixCityDays();sSet(KEY,JSON.stringify(data));sSet(cityFixKey,'1')}
+// Prenotazioni verificate dai due PDF Booking.com allegati.
+const hotelBookings={
+  bangkok:{name:'Casa Nithra Bangkok',number:'6074.305.637',pin:'6036',checkin:'29/12/2026 dalle 14:00',checkout:'01/01/2027 entro 12:00',rooms:'3 camere Superior doppie con letti singoli · 5 adulti · colazione inclusa',total:'THB 28.512 (circa € 760)',address:'176 Soi Samsen 8/1, Samsen Road, Bangkok 10200',phone:'+66 2 628 6228',note:'Pagamento alla struttura in THB; senza anticipo. Cancellazione gratuita fino al 27/12 ore 23:59 (ora locale).'},
+  phuket:{name:'Patong Paragon Resort & Spa SHA Extra Plus',number:'6751.787.858',pin:'3848',checkin:'04/01/2027 dalle 14:00',checkout:'08/01/2027 entro 12:00',rooms:'3 camere Deluxe · 5 adulti · colazione inclusa',total:'THB 60.142,50 (circa € 1.603)',address:'280 Prabaramee Road, Patong Beach 83150',phone:'+66 76 685 170',note:'Deposito cauzionale THB 3.000 in contanti, rimborsabile al check-out. Cancellazione gratuita fino a 14 giorni prima dell’arrivo.'}
+};
+const hotelBookingKey='thaiHotelBookingPdfDec2026v1';
+function applyHotelBookings(){
+  data.hotels.forEach(h=>{
+    if(/casa nithra/i.test(h.nome))Object.assign(h,{nome:hotelBookings.bangkok.name,citta:'Bangkok · 3 notti',date:'29 Dic - 01 Gen',quotaSingola:152,totaleGruppo:760,saldo:'Prenotazione confermata · Da pagare alla struttura in THB',maps:mapsQ(hotelBookings.bangkok.address)});
+    if(/patong paragon/i.test(h.nome))Object.assign(h,{nome:hotelBookings.phuket.name,citta:'Phuket · 4 notti',date:'04 Gen - 08 Gen',quotaSingola:320.6,totaleGruppo:1603,saldo:'Prenotazione confermata · Deposito THB 3.000 in contanti',maps:mapsQ(hotelBookings.phuket.address)});
+  });
+}
+applyHotelBookings();
+if(!sGet(hotelBookingKey)){sSet(KEY,JSON.stringify(data));sSet(hotelBookingKey,'1')}
+const originalRenderHotels=renderHotels;
+renderHotels=function(){
+  originalRenderHotels();
+  const cards=document.querySelectorAll('#hotels .cx');
+  data.hotels.forEach((h,i)=>{
+    const b=/casa nithra/i.test(h.nome)?hotelBookings.bangkok:/patong paragon/i.test(h.nome)?hotelBookings.phuket:null;
+    if(!b||!cards[i])return;
+    const detail=document.createElement('div');detail.className='booking-detail';
+    detail.innerHTML='<span class="booking-confirmed">✓ Prenotazione confermata</span><div class="booking-rows"><div><small>Check-in</small><b>'+b.checkin+'</b></div><div><small>Check-out</small><b>'+b.checkout+'</b></div><div><small>Totale gruppo</small><b>'+b.total+'</b></div><div><small>Conferma Booking.com</small><b>'+b.number+'</b></div></div><details><summary>Dettagli prenotazione e PIN</summary><p>'+b.rooms+'</p><p>📍 '+b.address+'<br>☎ '+b.phone+'</p><p>'+b.note+'</p><p><strong>PIN:</strong> '+b.pin+' · Conservare riservato</p></details>';
+    cards[i].append(detail);
+  });
+};
+renderStats();renderHotels();
 const base=renderItinerary;
 renderItinerary=function(){
   base();
@@ -741,8 +939,55 @@ renderItinerary=function(){
     const d=String(o.data).slice(0,5),[g,m]=d.split('/').map(Number),dt=new Date(m===12?2026:2027,m-1,g),ok=!isNaN(dt);
     return {o,i,d,g:ok?g:esc(d),w:ok?dt.toLocaleDateString('it-IT',{weekday:'short'}):'',m:ok?dt.toLocaleDateString('it-IT',{month:'short'}):'',c:{Chiang:'#7c3aed',Phuket:'#0369a1'}[String(o.tappa).split(' ')[0]]||'#0d9488'};
   });
-  box.innerHTML=days.length?'<div class="dn">'+days.map(x=>`<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="$('day${x.i}').scrollIntoView()">${x.g} ${x.m}</button>`).join('')+'</div>'+days.map(x=>`<article class="day ${isToday(x.o.data)?'today':''}" id="day${x.i}" style="--c:${x.c}"><div class="dh"><div class="dd"><small>${x.w}</small><b>${x.g}</b><small>${x.m}</small></div><div class="flex-grow-1"><div class="fw-bold fs-5">${esc(x.o.tappa)}</div><small class="text-muted">${esc(x.o.giorno)} · 🏨 ${esc(x.o.struttura)}</small></div><div class="text-nowrap">${btnE('itinerary',x.i)}</div></div>${slot(x.o,x.d,'mattina','☀️ Mattina')}${slot(x.o,x.d,'pomeriggio','🌤️ Pomeriggio')}${slot(x.o,x.d,'sera','🌙 Sera')}</article>`).join(''):empty('Itinerario vuoto.');
+  box.innerHTML=days.length?'<div class="dn">'+days.map(x=>`<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="$('day${x.i}').scrollIntoView()">${x.g} ${x.m}</button>`).join('')+'</div>'+days.map(x=>`<article class="day ${isToday(x.o.data)?'today':''} ${x.d==='01/01'?'arrival-highlight':''} ${x.d==='02/01'?'chiangrai-highlight':''}" id="day${x.i}" style="--c:${x.c}"><div class="dh"><div class="dd"><small>${x.w}</small><b>${x.g}</b><small>${x.m}</small></div><div class="flex-grow-1"><div class="fw-bold fs-5">${esc(x.o.tappa)}</div><small class="text-muted">${esc(x.o.giorno)} · 🏨 ${esc(x.o.struttura)}</small></div><div class="text-nowrap">${btnE('itinerary',x.i)}</div></div>${slot(x.o,x.d,'mattina','☀️ Mattina')}${slot(x.o,x.d,'pomeriggio','🌤️ Pomeriggio')}${slot(x.o,x.d,'sera','🌙 Sera')}</article>`).join(''):empty('Itinerario vuoto.');
 };
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const tabs=document.getElementById('tabs');
+  if(!tabs)return;
+  tabs.addEventListener('shown.bs.tab',function(){
+    if(window.matchMedia('(max-width: 767.98px)').matches){
+      const content=document.getElementById('content');
+      if(content){const y=content.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+    }
+  });
+});
+</script>
+<script>
+(function(){
+  const MAP_POINTS=[{"day":"29/12","area":"Bangkok","name":"Casa Nithra Bangkok","kind":"hotel"},{"day":"29/12","area":"Bangkok","name":"Eagle Nest Bar Bangkok","kind":"place"},{"day":"29/12","area":"Bangkok","name":"Amorosa Bar Arun Residence Bangkok","kind":"place"},{"day":"29/12","area":"Bangkok","name":"Yaowarat Road Chinatown Bangkok","kind":"place"},{"day":"29/12","area":"Bangkok","name":"Khao San Road Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Grand Palace Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Wat Phra Kaew Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Wat Pho Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Tha Tien Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Wat Arun Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Wat Paknam Phasi Charoen Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Kinnaree by Vanessa WU Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Soi Cowboy Bangkok","kind":"place"},{"day":"30/12","area":"Bangkok","name":"Tichuca Rooftop Bar Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Khlong Lat Mayom Floating Market Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Song Wat Road Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Talat Noi Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Mahanakhon SkyWalk Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Lebua Sky Bar Bangkok","kind":"place"},{"day":"31/12","area":"Bangkok","name":"Gaysorn Urban Resort Bangkok","kind":"tour"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"MBK Center Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"Siam Center Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"Siam Paragon Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"CentralWorld Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"ICONSIAM Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"One Bangkok","kind":"place"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"Don Mueang International Airport","kind":"airport"},{"day":"01/01","area":"Bangkok → Chiang Mai","name":"Chiang Mai International Airport","kind":"airport"},{"day":"01/01","area":"Chiang Mai","name":"The Sila Suites Intrawarorot Chiang Mai","kind":"hotel"},{"day":"02/01","area":"Chiang Rai","name":"Burger King Thapae Hotel M Chiang Mai","kind":"tour"},{"day":"02/01","area":"Chiang Rai","name":"Wat Rong Khun Chiang Rai White Temple","kind":"tour"},{"day":"02/01","area":"Chiang Rai","name":"Wat Rong Suea Ten Blue Temple Chiang Rai","kind":"tour"},{"day":"02/01","area":"Chiang Rai","name":"Wat Huay Pla Kang Chiang Rai Red Temple","kind":"tour"},{"day":"02/01","area":"Chiang Rai","name":"Karen Long Neck Village Chiang Rai","kind":"tour"},{"day":"03/01","area":"Chiang Mai","name":"Chiang Mai Old City","kind":"place"},{"day":"03/01","area":"Chiang Mai","name":"Chiang Mai Night Bazaar","kind":"place"},{"day":"04/01","area":"Chiang Mai → Phuket","name":"Chiang Mai International Airport","kind":"airport"},{"day":"04/01","area":"Chiang Mai → Phuket","name":"Don Mueang International Airport","kind":"airport"},{"day":"04/01","area":"Chiang Mai → Phuket","name":"Phuket International Airport","kind":"airport"},{"day":"04/01","area":"Phuket","name":"Patong Paragon Resort and Spa Phuket","kind":"hotel"},{"day":"04/01","area":"Phuket","name":"Patong Beach Phuket","kind":"place"},{"day":"05/01","area":"Phuket","name":"Lily Elephant Camp Pa Klok Phuket","kind":"tour"},{"day":"06/01","area":"Phuket","name":"Big Buddha Phuket","kind":"place"},{"day":"06/01","area":"Phuket","name":"Phuket Old Town","kind":"place"},{"day":"07/01","area":"Phuket","name":"Freedom Beach Phuket","kind":"place"},{"day":"07/01","area":"Phuket","name":"Promthep Cape Phuket","kind":"place"},{"day":"08/01","area":"Phuket","name":"Phuket International Airport","kind":"airport"}];
+  function mapUrl(q){return 'https://www.google.com/maps?q='+encodeURIComponent(q)+'&output=embed'}
+  function openMap(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+  document.addEventListener('DOMContentLoaded',()=>{
+    const target=document.getElementById('mapTabContent');if(!target)return;
+    target.innerHTML='<section class="travel-map-wrap map-full"><div class="map-heading"><div><h3>🗺️ Tutte le tappe del viaggio</h3><p>Luoghi dell’itinerario, hotel, aeroporti e tour · Seleziona un punto per aprirlo su Google Maps</p></div><span class="flight-badge">'+MAP_POINTS.length+' punti</span></div><div class="map-toolbar"><label for="mapDay">Giorno</label><select id="mapDay" class="form-select" aria-label="Filtra per giorno"><option value="all">Tutti i giorni</option></select><label for="mapKind">Categoria</label><select id="mapKind" class="form-select" aria-label="Filtra per categoria"><option value="all">Tutte le categorie</option><option value="place">Visite</option><option value="tour">Tour</option><option value="hotel">Hotel</option><option value="airport">Aeroporti</option></select><label for="mapSearch">Cerca</label><input id="mapSearch" class="form-control" type="search" placeholder="Cerca un luogo..." autocomplete="off"></div><div class="map-layout"><div class="map-results"><div id="mapCount" class="map-count"></div><div id="mapLocations" class="map-locations map-list"></div></div><div class="map-view"><div id="tripMap" class="google-map-frame"><iframe id="googleMapFrame" title="Google Maps della tappa selezionata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="map-actions"><span id="mapSelection" aria-live="polite">Seleziona un luogo</span><a id="mapOpenExternal" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Thailand">Apri in Google Maps ↗</a></div><p class="map-legend">Google Maps richiede Internet. Se la mappa incorporata è bloccata, usa “Apri in Google Maps”. Alcuni punti del tour sono luoghi di visita, non il ritrovo: controlla sempre la prenotazione.</p></div></div></section>';
+    const day=target.querySelector('#mapDay'),kind=target.querySelector('#mapKind'),search=target.querySelector('#mapSearch'),list=target.querySelector('#mapLocations'),frame=target.querySelector('#googleMapFrame'),external=target.querySelector('#mapOpenExternal'),selection=target.querySelector('#mapSelection'),count=target.querySelector('#mapCount');
+    [...new Set(MAP_POINTS.map(p=>p.day))].forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d+'/202'+(d.endsWith('/12')?'6':'7');day.append(o)});
+    function choose(p){frame.src=mapUrl(p.name);external.href=openMap(p.name);selection.textContent=p.name;list.querySelectorAll('.map-place').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.name===p.name&&x.dataset.day===p.day)))}
+    function render(){const q=search.value.trim().toLocaleLowerCase('it');const visible=MAP_POINTS.filter(p=>(day.value==='all'||p.day===day.value)&&(kind.value==='all'||p.kind===kind.value)&&(!q||(p.name+' '+p.area).toLocaleLowerCase('it').includes(q)));
+      list.replaceChildren();count.textContent=visible.length+' luoghi';
+      visible.forEach(p=>{const btn=document.createElement('button');btn.type='button';btn.className='map-place';btn.dataset.name=p.name;btn.dataset.day=p.day;btn.setAttribute('aria-pressed','false');btn.innerHTML='<span class="map-day">'+p.day+'</span><span class="map-name"></span><span class="map-type">'+({hotel:'🏨 Hotel',airport:'✈️ Aeroporto',tour:'⭐ Tour',place:'📍 Visita'}[p.kind])+'</span>';btn.querySelector('.map-name').textContent=p.name;btn.addEventListener('click',()=>choose(p));list.append(btn)});
+      if(visible.length)choose(visible[0]);else{selection.textContent='Nessun luogo trovato';frame.removeAttribute('src');external.href=openMap('Thailand')}
+    }
+    [day,kind].forEach(el=>el.addEventListener('change',render));search.addEventListener('input',render);render();
+  });
+  async function updateFx(){
+    const label=document.getElementById('fxRateLabel'),status=document.getElementById('fxStatus');if(!label||!status)return;
+    try{
+      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6500);
+      let resp;try{resp=await fetch('https://api.frankfurter.dev/v2/rate/eur/thb',{signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timer)}
+      if(!resp.ok)throw Error('HTTP '+resp.status);
+      const data=await resp.json();const rate=Number(data.rate);
+      if(!Number.isFinite(rate)||rate<20||rate>60)throw Error('Tasso non valido');
+      RATE=rate;
+      label.textContent='1 € = '+rate.toLocaleString('it-IT',{maximumFractionDigits:4})+' THB';
+      status.textContent='Fonte: Frankfurter · riferimento '+(data.date||'più recente')+' · aggiornato online';
+      const eur=document.getElementById('eur');if(eur&&eur.value!=='')conv('e');
+    }catch(err){label.textContent='1 € = 36,448 THB';status.textContent='Riferimento BCE 22/12/2026 · offline o aggiornamento non disponibile';}
+  }
+  document.addEventListener('DOMContentLoaded',updateFx);
 })();
 </script>
 </body>
