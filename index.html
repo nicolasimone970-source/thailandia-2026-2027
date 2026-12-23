@@ -334,6 +334,65 @@ html{scroll-padding-top:100px}body{background:linear-gradient(180deg,#e9f5f6 0,#
 @media(max-width:600px){.booking-pdf-actions .btn{flex:1 1 145px}}
 </style>
 <style>.dashboard-flights{margin-top:24px}.dashboard-flights summary{cursor:pointer;font-weight:850;color:#0c7b73;font-size:1.07rem;padding:5px 0}.dashboard-flights[open] summary{margin-bottom:18px}.dashboard-flights .flight-grid{margin-top:8px}</style>
+<style id="slow-lanterns-and-hero">
+/* Slower, calmer lantern motion across desktop and phones */
+.hero .floating-lanterns .lantern{animation-name:lanternDriftCalm!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;will-change:transform;opacity:.48;filter:blur(.15px)}
+.hero .floating-lanterns .lantern:nth-child(1){animation-duration:39s!important;animation-delay:-8s!important}
+.hero .floating-lanterns .lantern:nth-child(2){animation-duration:47s!important;animation-delay:-23s!important}
+.hero .floating-lanterns .lantern:nth-child(3){animation-duration:43s!important;animation-delay:-15s!important}
+.hero .floating-lanterns .lantern:nth-child(4){animation-duration:52s!important;animation-delay:-34s!important}
+.hero .floating-lanterns .lantern:nth-child(5){animation-duration:45s!important;animation-delay:-29s!important}
+@keyframes lanternDriftCalm{0%{transform:translate3d(0,35px,0) scale(.8);opacity:0}12%{opacity:.42}80%{opacity:.48}100%{transform:translate3d(18px,-260px,0) scale(1.04);opacity:0}}
+.hero .floating-lanterns .ember{animation-duration:19s!important;opacity:.25;box-shadow:0 0 5px #fcd34d}
+.hero .hero-deco{animation-duration:18s!important}
+.hero{background:linear-gradient(135deg,#101c36 0%,#183f62 48%,#087c78 100%)!important}
+.hero>.container{position:relative;z-index:3;max-width:900px}
+.hero-kicker{font-size:.7rem;letter-spacing:.22em;font-weight:850;color:#ffdb8c;margin:12px auto 15px;text-transform:uppercase}
+.hero-kicker i{margin-right:6px}.hero-accent{color:#ffe2a0}.hero h1{font-weight:850!important;letter-spacing:-.065em!important;text-shadow:0 5px 28px rgba(0,0,0,.16)}
+.hero-subtitle{font-size:clamp(.9rem,2vw,1.1rem);color:#d5efee;margin:0 auto 18px;max-width:520px;line-height:1.55}
+.hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:20px auto 22px}.hero-pills span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);border-radius:40px;padding:9px 15px;color:#f3fbfa;font-size:.79rem;font-weight:700;backdrop-filter:blur(6px)}.hero-pills i{color:#fbd17b}
+.hero .count{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:11px 19px;background:rgba(5,28,50,.3);box-shadow:0 10px 25px rgba(3,24,43,.15);backdrop-filter:blur(8px)}
+@media(max-width:767.98px){.hero{padding:34px 14px 60px!important}.hero-kicker{font-size:.63rem;margin:7px auto 13px}.hero h1{font-size:clamp(2.25rem,9.5vw,3.3rem)!important}.hero-subtitle{font-size:.88rem;margin-bottom:15px}.hero-pills{gap:7px;margin:16px auto 18px}.hero-pills span{font-size:.68rem;padding:8px 10px}.hero .count{padding:10px 15px}.hero .floating-lanterns .lantern{width:12px;height:18px;box-shadow:0 0 8px #f59e0b;opacity:.38}.hero .floating-lanterns .ember{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .floating-lanterns .lantern,.hero .floating-lanterns .ember,.hero .hero-deco{animation:none!important;opacity:.18!important}}
+</style>
+<style id="dashboard-professional-2027">
+:root{--lux-ink:#142b3b;--lux-teal:#087f80;--lux-gold:#c79b4c}
+body{background:linear-gradient(145deg,#edf6f5 0%,#f8fbfd 42%,#f3f6fa 100%);}
+header.hero{isolation:isolate;box-shadow:0 20px 55px rgba(12,54,67,.15);}
+header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 78% 22%,rgba(255,218,148,.17),transparent 34%),radial-gradient(circle at 15% 80%,rgba(85,224,211,.13),transparent 42%);z-index:0}
+header.hero>.container{position:relative;z-index:2}
+#dashboard{position:relative;}
+#dashboard .cx{border:1px solid rgba(25,109,117,.12)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(248,253,253,.97));box-shadow:0 12px 34px rgba(25,65,82,.07),0 2px 7px rgba(25,65,82,.03)!important;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;position:relative;}
+#dashboard .cx:before{content:"";position:absolute;top:0;left:24px;right:24px;height:2px;background:linear-gradient(90deg,transparent,rgba(9,153,151,.35),rgba(206,162,85,.4),transparent);border-radius:9px;pointer-events:none}
+#dashboard .sec{letter-spacing:-.035em;color:var(--lux-ink);font-weight:850}
+#dashboard .sec i{color:var(--lux-teal);filter:drop-shadow(0 3px 5px rgba(12,150,146,.12))}
+#dashboard .lbl{letter-spacing:.02em;color:#476274}
+#dashboard .progress{overflow:hidden;background:#e7f1f2;box-shadow:inset 0 1px 3px rgba(10,57,70,.07)}
+#dashboard .progress-bar{background-image:linear-gradient(110deg,rgba(255,255,255,.14) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.14) 75%,transparent 75%);background-size:28px 28px}
+#dashboard #stops .cx,#dashboard #stops>div>div{border-radius:22px!important;overflow:hidden}
+#dashboard .dashboard-flights{border:1px solid #c9e7e3;border-radius:22px;padding:20px 22px;background:linear-gradient(135deg,#fff,#f0faf8);box-shadow:0 12px 30px rgba(9,86,91,.07)}
+#dashboard .dashboard-flights summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+#dashboard .dashboard-flights summary::-webkit-details-marker{display:none}
+#dashboard .dashboard-flights summary:after{content:'+';font-size:1.6rem;line-height:1;color:#0b807a}
+#dashboard .dashboard-flights[open] summary:after{content:'−'}
+#dashboard a,#dashboard button{transition:filter .2s ease,transform .2s ease}
+#dashboard a:focus-visible,#dashboard button:focus-visible{outline:3px solid #e4ae57;outline-offset:3px}
+.tabs{box-shadow:0 9px 30px rgba(18,66,81,.08);border:1px solid rgba(8,120,119,.08)}
+.tabs .nav-link.active{box-shadow:0 6px 18px rgba(4,114,111,.2)}
+@media(hover:hover) and (pointer:fine){#dashboard .cx:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(25,65,82,.11)!important;border-color:rgba(9,147,145,.24)!important}#dashboard button:hover{filter:brightness(1.04)}}
+@media(max-width:767px){#dashboard .cx{border-radius:19px!important;box-shadow:0 7px 22px rgba(25,65,82,.055)!important}#dashboard .cx:before{left:18px;right:18px}#dashboard .dashboard-flights{padding:16px;border-radius:18px}#dashboard .dashboard-flights summary{font-size:.98rem}#dashboard .sec{line-height:1.3}header.hero::after{opacity:.65}}
+@media(prefers-reduced-motion:reduce){#dashboard .cx,#dashboard a,#dashboard button{transition:none!important;transform:none!important}#dashboard .progress-bar{animation:none!important}}
+</style>
+<style id="thai-dark-hero">
+.thai-showcase{width:min(850px,100%);margin:22px auto 17px;padding:17px 19px 15px;border-radius:25px;border:1px solid rgba(255,231,173,.28);background:linear-gradient(120deg,rgba(7,34,52,.54),rgba(10,91,94,.4));box-shadow:0 20px 50px rgba(0,16,37,.16);backdrop-filter:blur(10px)}
+.thai-showcase-title{font-size:.7rem;letter-spacing:.19em;font-weight:850;color:#f7d69a;text-transform:uppercase}.thai-showcase-title span{display:block;font-size:.75rem;letter-spacing:normal;text-transform:none;color:#d4ecec;font-weight:500;margin:5px 0 15px}
+.thai-moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.thai-moments>div{padding:12px 6px 10px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;gap:3px}.thai-icon{font-size:1.85rem;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}.thai-moments strong{font-size:.9rem;color:white}.thai-moments small{font-size:.7rem;color:#d9efed}.thai-bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:14px}.thai-bottom span{font-size:.72rem;color:#fce9c4;border-radius:20px;padding:5px 10px;background:rgba(255,231,183,.1)}
+#theme-toggle-th{position:fixed;top:14px;right:14px;z-index:1090;min-height:43px;border:1px solid rgba(255,255,255,.4);border-radius:50px;padding:9px 15px;color:white;background:#133b53;box-shadow:0 6px 25px rgba(0,0,0,.19);font-size:.86rem;font-weight:750;cursor:pointer}#theme-toggle-th:focus-visible{outline:3px solid #ffcc6d;outline-offset:3px}
+body.dark-th{background:#0c1725!important;color:#e5eef4!important;color-scheme:dark}body.dark-th .tabs,body.dark-th .cx,body.dark-th #dashboard .cx,body.dark-th .flight-panel,body.dark-th .flight-card,body.dark-th .card,body.dark-th .modal-content,body.dark-th .table,body.dark-th .accordion-item,body.dark-th .dashboard-flights,body.dark-th #dashboard .dashboard-flights{background:#162839!important;background-image:none!important;color:#e6f1f5!important;border-color:#2c4c5d!important;box-shadow:0 8px 25px rgba(0,0,0,.18)!important}
+body.dark-th #dashboard .sec,body.dark-th #dashboard .lbl,body.dark-th h1,body.dark-th h2,body.dark-th h3,body.dark-th h4,body.dark-th h5,body.dark-th h6,body.dark-th strong,body.dark-th .table,body.dark-th .table td,body.dark-th .table th,body.dark-th p,body.dark-th li,body.dark-th label{color:#e6f1f5!important}body.dark-th .text-muted,body.dark-th .small.text-muted{color:#a9c2d0!important}body.dark-th input,body.dark-th select,body.dark-th textarea{background:#102232!important;color:#f2f8fa!important;border-color:#436172!important}body.dark-th .nav-link:not(.active){color:#c7e4e7!important}body.dark-th a:not(.btn){color:#6edbd2}body.dark-th .table-striped>tbody>tr:nth-of-type(odd)>*{background:#1b3446!important;color:#e6f1f5!important}body.dark-th .bg-white,body.dark-th .bg-light{background:#162839!important}body.dark-th #theme-toggle-th{background:#e6f5f2;color:#123b49;border-color:#a5d9d4}
+@media(max-width:600px){.thai-showcase{padding:13px 10px;border-radius:19px;margin:17px auto}.thai-moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.thai-moments>div{padding:9px 5px}.thai-icon{font-size:1.5rem}.thai-moments strong{font-size:.81rem}.thai-bottom{gap:5px}.thai-bottom span{font-size:.65rem}#theme-toggle-th{top:9px;right:9px;padding:9px 12px;font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){.thai-showcase *{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -358,11 +417,16 @@ html{scroll-padding-top:100px}body{background:linear-gradient(180deg,#e9f5f6 0,#
 
   <div class="container">
     <div class="route"><i class="fa-solid fa-location-dot me-1"></i>Bangkok → Chiang Mai → Phuket</div>
-    <h1>Thailandia Trip</h1>
+    <div class="hero-kicker"><i class="fa-solid fa-sun"></i> IL NOSTRO VIAGGIO 2026 / 2027</div>
+    <h1>Thailandia <span class="hero-accent">Trip</span></h1>
+    <p class="hero-subtitle">Templi, città illuminate e mare tropicale</p>
     <div class="dates"><i class="fa-regular fa-calendar-check me-1"></i>28 dicembre 2026 – 9 gennaio 2027</div>
+    <div class="thai-showcase" aria-label="Atmosfera della Thailandia"><div class="thai-showcase-title">✦ SAWASDEE THAILAND ✦ <span>Il viaggio, in un colpo d'occhio</span></div><div class="thai-moments"><div><span class="thai-icon">🏯</span><strong>Bangkok</strong><small>Templi e rooftop</small></div><div><span class="thai-icon">🏮</span><strong>Chiang Mai</strong><small>Cultura del nord</small></div><div><span class="thai-icon">🛕</span><strong>Chiang Rai</strong><small>Templi colorati</small></div><div><span class="thai-icon">🐘</span><strong>Phuket</strong><small>Elefanti e mare</small></div></div><div class="thai-bottom"><span>🇹🇭 5 viaggiatori</span><span>📅 28 dic – 9 gen</span><span>✨ Capodanno a Bangkok</span></div></div>
+    <div class="hero-pills" aria-label="Tappe del viaggio"><span><i class="fa-solid fa-city"></i> Bangkok</span><span><i class="fa-solid fa-landmark"></i> Chiang Mai &amp; Chiang Rai</span><span><i class="fa-solid fa-umbrella-beach"></i> Phuket</span></div>
     <div class="count" aria-live="polite"><b id="days">–</b><span id="label">giorni alla partenza</span></div>
   </div>
 </header>
+<button id="theme-toggle-th" type="button" aria-label="Attiva modalità scura" aria-pressed="false" title="Cambia tema">🌙 <span>Scuro</span></button>
 
 <div class="container mb-5">
   <ul class="nav nav-pills tabs" id="tabs" role="tablist">
@@ -1018,5 +1082,6 @@ function bookingDocument(key,download){
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 </script>
+<script id="thai-theme-js">(function(){const key='thailand-theme';const b=document.getElementById('theme-toggle-th');function set(d){document.body.classList.toggle('dark-th',d);b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Attiva modalità chiara':'Attiva modalità scura');b.innerHTML=d?'☀️ <span>Chiaro</span>':'🌙 <span>Scuro</span>';try{localStorage.setItem(key,d?'dark':'light')}catch(e){}}let d=false;try{d=localStorage.getItem(key)==='dark'}catch(e){}set(d);b.addEventListener('click',()=>set(!document.body.classList.contains('dark-th')));})();</script>
 </body>
 </html>
