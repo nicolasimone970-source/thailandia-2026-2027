@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Thailandia 2026-2027 | Travel Hub</title>
@@ -359,10 +359,10 @@ itinerary:[
 ['Giorno 2','30/12','Bangkok','Grande Palazzo Reale','Wat Pho (Buddha Sdraiato)','Street food tour a Chinatown','Casa Nithra'],
 ['Giorno 3','31/12','Bangkok','Shopping IconSiam / MBK','Relax & preparazione Capodanno','🎆 Rooftop Party Capodanno','Casa Nithra'],
 ['Giorno 4','01/01','Chiang Mai','Relax post-Capodanno','Volo per Chiang Mai & check-in','Centro storico & Night Bazaar','MOMO Hotel'],
-['Giorno 5','02/01','Chiang Mai','Wat Chedi Luang','Tempio Doi Suthep (panoramico)','Cena tipica Khao Soi','MOMO Hotel'],
-['Giorno 6','03/01','Chiang Rai','Tempio Bianco (Wat Rong Khun)','Tempio Blu & Casa Nera','Rientro a Chiang Mai','MOMO Hotel'],
+['Giorno 5','02/01','Chiang Rai','06:45 incontro al Burger King Thapae, Hotel M Chiang Mai → 07:00 partenza tour Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen (italiano, 12,5 ore)','Tour Chiang Rai e tribù Karen in corso','Rientro previsto intorno alle 19:30 · 5 adulti · 174,60 € · Biglietti dopo pagamento del 30/12/2026','MOMO Hotel'],
+['Giorno 6','03/01','Chiang Mai','Giornata libera a Chiang Mai','Visite e relax a scelta','Cena libera','MOMO Hotel'],
 ['Giorno 7','04/01','Phuket','Check-out & volo per Phuket','Check-in resort & Patong Beach','Passeggiata & cena di pesce','Patong Paragon'],
-['Giorno 8','05/01','Phuket','⛵ Tour in barca Isole Phi Phi','Maya Bay & snorkeling','Cena a Patong','Patong Paragon'],
+['Giorno 8','05/01','Phuket','11:15 incontro al Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Phuket 83110 → 11:30 happy hour con gli elefanti, da nutrire e portare sotto la pioggia','Attività fino alle 12:30 · 5 adulti · Inglese · 218,45 € · Biglietti dopo pagamento del 02/01/2027','Cena a Patong','Patong Paragon'],
 ['Giorno 9','06/01','Phuket','Phuket Big Buddha','Phuket Old Town','Cocktail al tramonto in spiaggia','Patong Paragon'],
 ['Giorno 10','07/01','Phuket','Relax Freedom Beach','Tramonto a Promthep Cape',"Cena d'arrivederci",'Patong Paragon'],
 ['Giorno 11','08/01','Phuket','Check-out & ultimi acquisti','Trasferimento aeroporto','✈️ Volo di rientro in Italia','-']
@@ -378,31 +378,14 @@ itinerary:{name:'giorno',req:['giorno','data','tappa'],f:[['giorno','Giorno','te
 hotels:{name:'hotel',req:['nome','citta','date','quotaSingola','totaleGruppo'],f:[['nome','Nome struttura','text'],['citta','Città e notti','text'],['date','Date soggiorno','text'],['quotaSingola','Quota singola (€)','number'],['totaleGruppo','Totale gruppo (€)','number'],['saldo','Stato saldo / note','text'],['maps','Link Google Maps','url'],['img','URL foto copertina','url']]}
 };
 const TOURS=[
-{img:'1514525253161-7a46d19cd819',tag:'31 Dicembre',t:'Bangkok: Rooftop di Capodanno',ic:'champagne-glasses',h:'Casa Nithra Bangkok',s:[
-['Tichuca Rooftop Bar','~6.5 km • 20 min','Sukhumvit • Iconico albero LED illuminato 360°','Tichuca Rooftop Bar Bangkok'],
-['Octave Rooftop Lounge','~8 km • 25 min','Marriott Sukhumvit • Vista panoramica su 3 livelli','Octave Rooftop Lounge and Bar Bangkok'],
-['Mahanakhon SkyWalk','~5.5 km • 18 min',"Silom • Fuochi d'artificio a 314 m di altezza",'King Power Mahanakhon Bangkok']]},
-{img:'1563492065599-3520f775eeed',tag:'Bangkok culturale',t:'Bangkok: Templi & Crociera sul Fiume',ic:'water',h:'Casa Nithra Bangkok',s:[
-['Grande Palazzo Reale & Wat Pho','~3 km • 10 min','Visita al Buddha Sdraiato e al tempio del Palazzo Reale.','Grand Palace Bangkok'],
-['Long-tail Boat sui Canali (Klongs)','Molo Sathorn ~4 km',"Esplorazione della Bangkok sull'acqua e Wat Arun al tramonto.",'Wat Arun Bangkok'],
-['Chinatown Street Food Tour','~4.5 km • 15 min','Cena tra le bancarelle di Yaowarat Road e Khao San Road.','Yaowarat Road Chinatown Bangkok']]},
-{img:'1557050543-4d5f4e07ef46',tag:'02 Gennaio',t:'Chiang Mai: Doi Suthep & Elefanti',ic:'tree',h:'MOMO Hotel Chiang Mai',s:[
-['Tempio Doi Suthep (Wat Phra That)','~15 km • 35 min','Sacro tempio sulla montagna con vista sulla città.','Wat Phra That Doi Suthep Chiang Mai'],
-['Santuario Etico degli Elefanti','~50 km • 1h 15m','Mezza giornata per osservare e nutrire gli elefanti, senza cavalcate.','Elephant Nature Park Chiang Mai'],
-['Night Bazaar & Khao Soi','~1.5 km • 5 min','Shopping serale di artigianato locale e zuppa Khao Soi.','Chiang Mai Night Bazaar']]},
-{img:'1528181304800-259b08848526',tag:'03 Gennaio',t:'Chiang Rai: Tour Culturale',ic:'gopuram',h:'MOMO Hotel Chiang Mai (escursione diurna)',s:[
-['Tempio Bianco (Wat Rong Khun)','~180 km da Chiang Mai • 3h','Capolavoro contemporaneo in gesso bianco e specchi.','Wat Rong Khun Chiang Rai'],
-['Tempio Blu (Rong Suea Ten)','Chiang Rai centro','Sculture blu zaffiro e interni affrescati straordinari.','Rong Suea Ten Blue Temple Chiang Rai'],
-['Casa Nera (Baan Dam Museum)','Chiang Rai nord',"Galleria d'arte eclettica in legno scuro e design unico.",'Baan Dam Museum Chiang Rai']]},
-{img:'1537996194471-e657df975ab4',tag:'05 Gennaio',t:'Phuket: Speedboat alle Isole Phi Phi',ic:'ship',h:'Patong Paragon Resort & Spa',s:[
-['Maya Bay & Phi Phi Leh','Partenza dal molo (~45 min)','La celebre baia protetta resa famosa dal film The Beach.','Maya Bay Phi Phi Islands'],
-['Pileh Lagoon','Tour in motoscafo','Piscina naturale di acqua smeralda tra falesie carsiche.','Pileh Lagoon Phi Phi Leh'],
-['Monkey Beach & Khai Island','Tour in motoscafo','Soste per snorkeling tra banchi di pesci tropicali (crema reef-safe).','Khai Island Phuket']]},
-{img:'1589394815804-964ed0be2eb5',tag:'Relax',t:'Phuket: Old Town & Tramonti',ic:'umbrella-beach',h:'Patong Paragon Resort & Spa',s:[
-['Phuket Old Town','~15 km • 30 min','Passeggiata tra palazzi storici colorati e caffè artigianali.','Phuket Old Town'],
-['Phuket Big Buddha','~22 km • 45 min','Statua monumentale di marmo bianco alta 45 metri.','Phuket Big Buddha'],
-['Promthep Cape Sunset','~25 km • 50 min',"Il punto più panoramico dell'isola per il tramonto.",'Promthep Cape Phuket']]}
-];
+{img:'1514525253161-7a46d19cd819',tag:'31 Dicembre · dalle 18:30',t:'Bangkok: Capodanno al Gaysorn Urban Resort',ic:'champagne-glasses',h:'Casa Nithra Bangkok',s:[['Midnight Bloom, NYE Countdown','31/12 · dalle 18:30','Gaysorn Tower, piani 19-20 (BTS Chit Lom). Solo 20+, con passaporto.','Gaysorn Urban Resort Bangkok']]},
+{img:'1563492065599-3520f775eeed',tag:'2 Gennaio · ore 07:00',t:'Chiang Mai: Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen',ic:'landmark',h:'Chiang Mai',s:[
+['Tour Chiang Rai e tribù Karen','07:00 · 12,5 ore','5 adulti (13–99 anni) · Guida in italiano · Totale 174,60 €. Biglietti elettronici disponibili dopo elaborazione del pagamento prevista il 30/12/2026.','Burger King Thapae Hotel M Chiang Mai'],
+['Punto di incontro','Presentarsi alle 06:45','Burger King Thapae presso Hotel M Chiang Mai, 2, 6 Rachadamnoen Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200, Thailand.','2, 6 Rachadamnoen Rd, Tambon Si Phum, Amphoe Mueang Chiang Mai, Chang Wat Chiang Mai 50200, Thailand']]},
+{img:'1557050543-4d5f4e07ef46',tag:'5 Gennaio · ore 11:30',t:'Phuket: Happy hour con gli elefanti, da nutrire e portare sotto la pioggia',ic:'paw',h:'Patong Paragon',s:[
+['Lily Elephant Camp','11:30 · 1 ora','5 adulti (11–99 anni) · Inglese · Totale 218,45 €. Biglietti elettronici disponibili dopo elaborazione del pagamento prevista il 02/01/2027.','Lily Elephant Camp Phuket'],
+['Punto di incontro','Presentarsi alle 11:15','143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Chang Wat Phuket 83110, Thailand. Su Google Maps: Lily Elephant Camp. Link: https://g.co/kgs/zkVuX1S','Lily Elephant Camp Phuket']]}]
+
 const FACTS=[['Fuso orario','+6 ore',"rispetto all'Italia (ora solare)"],['Valuta','Baht (THB)','1 € ≈ 37 THB, indicativo'],['Corrente','230 V','prese A, B, C, F, O: porta un adattatore'],['Polizia turistica','1155','parlano inglese']];
 const CLIMATE=[['Bangkok','23–32 °C','Stagione secca e meno afosa. Ideale per camminare, ma il sole di mezzogiorno è forte.'],['Chiang Mai','14–29 °C','Giornate piacevoli ma mattine e sere fresche, ancora di più a Doi Suthep: porta una felpa. L\'aria peggiora di solito da febbraio.'],['Phuket','24–32 °C','Alta stagione: mare calmo e cielo per lo più sereno. Qualche breve acquazzone è possibile.']];
 const GUIDE=[
@@ -638,6 +621,16 @@ const LINK={
 const plan=d=>d.itinerary.forEach(o=>Object.assign(o,PIANO[String(o.data).slice(0,5)]));
 plan(defaults);
 if(!sGet('thaiUpdate2')){plan(data);sSet(KEY,JSON.stringify(data));sSet('thaiUpdate2','1')}
+const TOUR_UPDATE='thaiToursJan2027v1';
+if(!sGet(TOUR_UPDATE)){
+  const updates={
+    '02/01':{tappa:'Chiang Mai',mattina:'06:45 incontro al Burger King Thapae (Hotel M Chiang Mai), 2, 6 Rachadamnoen Rd → 07:00 tour Templi Bianco, Blu e Rosso di Chiang Rai e tribù Karen',pomeriggio:'Tour Chiang Rai e tribù Karen · 5 adulti · Italiano · 12,5 ore',sera:'Rientro indicativo alle 19:30 · Totale 174,60 € · Biglietti dopo pagamento del 30/12/2026'},
+    '03/01':{tappa:'Chiang Mai',mattina:'Giornata libera a Chiang Mai',pomeriggio:'Visite e relax a scelta',sera:'Cena libera'},
+    '05/01':{tappa:'Phuket',mattina:'11:15 incontro al Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang, Phuket 83110 → 11:30 happy hour con gli elefanti, da nutrire e portare sotto la pioggia',pomeriggio:'Attività fino alle 12:30 · 5 adulti · Inglese · 1 ora · Totale 218,45 € · Biglietti dopo pagamento del 02/01/2027',sera:'Cena a Patong'}
+  };
+  data.itinerary.forEach(o=>{const change=updates[String(o.data).slice(0,5)];if(change)Object.assign(o,change)});
+  sSet(KEY,JSON.stringify(data));sSet(TOUR_UPDATE,'1');
+}
 const base=renderItinerary;
 renderItinerary=function(){
   base();
