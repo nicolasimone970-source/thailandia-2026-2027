@@ -393,7 +393,7 @@ body.dark-th #dashboard .sec,body.dark-th #dashboard .lbl,body.dark-th h1,body.d
 @media(max-width:600px){.thai-showcase{padding:13px 10px;border-radius:19px;margin:17px auto}.thai-moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.thai-moments>div{padding:9px 5px}.thai-icon{font-size:1.5rem}.thai-moments strong{font-size:.81rem}.thai-bottom{gap:5px}.thai-bottom span{font-size:.65rem}#theme-toggle-th{top:9px;right:9px;padding:9px 12px;font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){.thai-showcase *{animation:none!important}}
 </style>
-</head>
+<style id="flights-tab-polish">#voli .flight-grid{margin-top:15px}#voli .flight-card{box-shadow:0 8px 25px rgba(12,70,83,.08)}#voli .flight-panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}body.dark-th #voli .flight-card{background:#1b3446!important;color:#e6f1f5!important;border-color:#3c6070!important}@media(max-width:767px){#voli .flight-grid{grid-template-columns:1fr}#voli .flight-panel-head{align-items:flex-start}}</style></head>
 <body>
 
 <header class="hero">
@@ -432,6 +432,7 @@ body.dark-th #dashboard .sec,body.dark-th #dashboard .lbl,body.dark-th h1,body.d
   <ul class="nav nav-pills tabs" id="tabs" role="tablist">
     <li role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dashboard" type="button"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#itinerario" type="button"><i class="fa-solid fa-route"></i><span>Itinerario</span></button></li>
+    <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#voli" type="button"><i class="fa-solid fa-plane-departure"></i><span>Voli</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#mappa" type="button"><i class="fa-solid fa-map-location-dot"></i><span>Mappa</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#alloggi" type="button"><i class="fa-solid fa-hotel"></i><span>Hotel</span></button></li>
     <li role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#esperienze" type="button"><i class="fa-solid fa-icons"></i><span>Tour</span></button></li>
@@ -489,6 +490,7 @@ body.dark-th #dashboard .sec,body.dark-th #dashboard .lbl,body.dark-th h1,body.d
     </div>
 
     <!-- MAPPA DEDICATA -->
+    <div class="tab-pane fade" id="voli"><section class="cx p-3 p-md-4 mb-4"><div class="flight-panel-head"><div><span class="lbl">✈️ TRASPORTI AEREI</span><h3 class="sec mt-2">Tutti i voli del viaggio</h3><p class="text-muted mb-3">Sette tratte dal 28 dicembre 2026 al 9 gennaio 2027, con orari locali di partenza e arrivo.</p></div><span class="flight-badge">7 voli</span></div><div id="all-flight-cards" class="flight-grid"></div><p class="flight-foot mt-3">Scali previsti: Taipei 1 h 30 min · Bangkok Don Mueang 1 h 15 min · Jeddah 5 h.</p></section></div>
     <div class="tab-pane fade" id="mappa"><div id="mapTabContent"></div></div>
 
     <!-- HOTEL -->
@@ -845,11 +847,7 @@ if(!sGet(flightUpdateKey)){
   sSet(KEY,JSON.stringify(data));sSet(flightUpdateKey,'1');
 }
 function flightCards(){return FLIGHT_LEGS.map(f=>`<article class="flight-card"><div class="flight-date">${f.date} <span>${f.airline}${f.number?' · '+f.number:''}</span></div><div class="flight-route"><div><strong>${f.dep}</strong><small>${f.from}</small></div><div class="flight-arrow"><i class="fa-solid fa-plane"></i><span>Volo</span></div><div><strong>${f.arr}</strong><small>${f.to}<br>Arrivo ${f.arrDate}</small></div></div></article>`).join('')}
-document.addEventListener('DOMContentLoaded',()=>{
-  const dash=$('dashboard');
-  if(dash)dash.insertAdjacentHTML('beforeend',`<details class="flight-panel itinerary-flight dashboard-flights"><summary>✈️ Apri il riepilogo completo dei 7 voli</summary><div class="flight-grid">${flightCards()}</div><p class="flight-foot">Orari locali · Scali: Taipei 1 h 30 min, Bangkok Don Mueang 1 h 15 min, Jeddah 5 h.</p></details>`);
-  const it=$('itinerario');if(it)it.insertAdjacentHTML('beforeend',`<details class="flight-panel itinerary-flight"><summary>✈️ Apri il riepilogo completo dei 7 voli</summary><div class="flight-grid">${flightCards()}</div></details>`);
-});
+document.addEventListener('DOMContentLoaded',()=>{const target=document.getElementById('all-flight-cards');if(target)target.innerHTML=flightCards();});
 
 // Aggiornamento puntuale delle tappe, applicato anche ai dati salvati nel browser.
 const cityFixKey='thaiCityFixJan2027v1';
