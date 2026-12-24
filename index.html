@@ -584,14 +584,14 @@ itinerary:[
 ['Giorno 1','29/12','Bangkok','Arrivo & check-in hotel','Tempo libero & primo contatto','Cena panoramica sul Chao Phraya','Casa Nithra'],
 ['Giorno 2','30/12','Bangkok','Grande Palazzo Reale','Wat Pho (Buddha Sdraiato)','Street food tour a Chinatown','Casa Nithra'],
 ['Giorno 3','31/12','Bangkok','Shopping IconSiam / MBK','Relax & preparazione Capodanno','🎆 Rooftop Party Capodanno','Casa Nithra'],
-['Giorno 4','01/01','Chiang Mai','Relax post-Capodanno','Volo per Chiang Mai & check-in','Centro storico & Night Bazaar','MOMO Hotel'],
-['Giorno 5','02/01','Chiang Mai','Wat Chedi Luang','Tempio Doi Suthep (panoramico)','Cena tipica Khao Soi','MOMO Hotel'],
-['Giorno 6','03/01','Chiang Rai','Tempio Bianco (Wat Rong Khun)','Tempio Blu & Casa Nera','Rientro a Chiang Mai','MOMO Hotel'],
-['Giorno 7','04/01','Phuket','Check-out & volo per Phuket','Check-in resort & Patong Beach','Passeggiata & cena di pesce','Patong Paragon'],
-['Giorno 8','05/01','Phuket','⛵ Tour in barca Isole Phi Phi','Maya Bay & snorkeling','Cena a Patong','Patong Paragon'],
-['Giorno 9','06/01','Phuket','Phuket Big Buddha','Phuket Old Town','Cocktail al tramonto in spiaggia','Patong Paragon'],
-['Giorno 10','07/01','Phuket','Relax Freedom Beach','Tramonto a Promthep Cape',"Cena d'arrivederci",'Patong Paragon'],
-['Giorno 11','08/01','Phuket','Check-out & ultimi acquisti','Trasferimento aeroporto','✈️ Volo di rientro in Italia','-']
+["Giorno 4","01/01","Chiang Mai","MBK Center → Siam Center → Siam Paragon → centralwOrld → In alternativa: ICONSIAM o One Bangkok","✈️ VOLO NOK AIR DD136 · Bangkok Don Mueang (DMK) 17:40 → Chiang Mai (CNX) 18:55 · NOK MAX","📍 ARRIVO A CHIANG MAI ORE 18:55 · Trasferimento e check-in in hotel → Cena e prima serata a Chiang Mai → Chiang Mai Walking Street → Chiang Mai Night Market","The Sila Suites"],
+["Giorno 5","02/01","Chiang Rai","🛕 CHIANG RAI · Ritrovo 06:45 al Burger King Thapae, Hotel M Chiang Mai → Partenza tour alle 07:00","Templi Bianco, Blu e Rosso e tribù Karen · Tour guidato in italiano · 12,5 ore · 5 adulti · 174,60 €","Rientro previsto a Chiang Mai intorno alle 19:30 · Pernottamento a Chiang Mai → Ratvithi Road → Loi Kroh Road","The Sila Suites"],
+["Giorno 6","03/01","Chiang Mai","Wat Phra Singh Woramahawihan → Wat Chedi Luang Worawihan → Wat Chiang Man","Wat Phrathat Doi Suthep, Tambon Su Thep, Mueang Chiang Mai District, Chiang Mai 50200, Thailandia → Wat Phra That Doi Kham → Wat Aranyawas (Wat Ban Pong)","Cena libera","The Sila Suites"],
+["Giorno 7","04/01","Phuket","✈️ Nok Air DD127 · Chiang Mai 11:15 → Bangkok Don Mueang 12:30","✈️ Nok Air DD530 · Bangkok Don Mueang 13:45 → Phuket 15:15 · Check-in resort","Passeggiata & cena di pesce","Patong Paragon"],
+["Giorno 8","05/01","Phuket","🐘 11:15 ritrovo Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang → 11:30 happy hour con gli elefanti → Wat Aranyawas (Wat Ban Pong)","Patong beach","Cena a Patong","Patong Paragon"],
+["Giorno 9","06/01","Phuket","Spiaggia","Phuket Old Town → Phuket Big Buddha","Cocktail al tramonto in spiaggia","Patong Paragon"],
+["Giorno 10","07/01","Phuket","Kata e Karon Beach o Phi Phi Island","Tramonto a Promthep Cape","Cena d'arrivederci","Patong Paragon"],
+["Giorno 11","08/01","Phuket","Check-out & ultimi acquisti","Trasferimento aeroporto","✈️ 23:55 partenza Phuket (HKT) → Jeddah (JED), Saudia SV853 · arrivo 9 gennaio ore 04:55","-"],
 ].map(a=>Object.fromEntries(['giorno','data','tappa','mattina','pomeriggio','sera','struttura'].map((k,i)=>[k,a[i]]))),
 hotels:[
 {nome:'Casa Nithra Bangkok',citta:'Bangkok • 3 Notti',date:'29 Dic - 01 Gen',saldo:'Da pagare al check-in',quotaSingola:152,totaleGruppo:760,maps:mapsQ('Casa Nithra Bangkok'),img:U('1566073771259-6a8506099945')},
@@ -977,7 +977,18 @@ Maya Bay=Maya Bay Phi Phi
 Big Buddha=Big Buddha Phuket
 Old Town=Phuket Old Town
 Freedom Beach=Freedom Beach Phuket
-Promthep=Promthep Cape Phuket`.split('\n').map(r=>r.split('='));
+Promthep=Promthep Cape Phuket
+Chiang Mai Walking Street=Tha Phae Walking Street Chiang Mai
+Chiang Mai Night Market=Chiang Mai Night Bazaar
+Ratvithi Road=Ratvithi Road Chiang Mai
+Loi Kroh Road=Loi Kroh Road Chiang Mai
+Wat Phra Singh=Wat Phra Singh Chiang Mai
+Wat Chiang Man=Wat Chiang Man Chiang Mai
+Wat Phra That Doi Kham=Wat Phra That Doi Kham Chiang Mai
+Wat Aranyawas=Wat Aranyawas Wat Ban Pong Chiang Mai
+Kata=Kata Beach Phuket
+Karon=Karon Beach Phuket
+Phi Phi=Phi Phi Islands Thailand`.split('\n').map(r=>r.split('='));
 const chip=(u,n)=>`<a class="badge bg-primary-subtle text-primary-emphasis border text-decoration-none me-1 mb-1" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`;
 const base2=renderItinerary;
 renderItinerary=function(){
@@ -1029,6 +1040,17 @@ const slot=(o,d,k,label)=>{
   h+=((LINK[d]||{})[k]||[]).filter(([n])=>!n.includes('mappa')).map(([n,u])=>u==='#t'?'<button type="button" class="btn btn-sm btn-success rounded-pill me-1 mb-1" onclick="apriBiglietti()">🎟 Biglietti</button>':chip(u,'▶ '+n)).join('');
   return `<div class="sl"><div class="fw-bold text-muted">${label}</div><div><ul class="tl">${li}</ul>${h}</div></div>`;
 };
+// Aggiornamento itinerario 1-8 gennaio 2027, anche per browser con dati precedenti.
+const ITINERARY_JAN2027 = {"01/01": {"tappa": "Chiang Mai", "mattina": "MBK Center → Siam Center → Siam Paragon → centralwOrld → In alternativa: ICONSIAM o One Bangkok", "pomeriggio": "✈️ VOLO NOK AIR DD136 · Bangkok Don Mueang (DMK) 17:40 → Chiang Mai (CNX) 18:55 · NOK MAX", "sera": "📍 ARRIVO A CHIANG MAI ORE 18:55 · Trasferimento e check-in in hotel → Cena e prima serata a Chiang Mai → Chiang Mai Walking Street → Chiang Mai Night Market", "struttura": "The Sila Suites"}, "02/01": {"tappa": "Chiang Rai", "mattina": "🛕 CHIANG RAI · Ritrovo 06:45 al Burger King Thapae, Hotel M Chiang Mai → Partenza tour alle 07:00", "pomeriggio": "Templi Bianco, Blu e Rosso e tribù Karen · Tour guidato in italiano · 12,5 ore · 5 adulti · 174,60 €", "sera": "Rientro previsto a Chiang Mai intorno alle 19:30 · Pernottamento a Chiang Mai → Ratvithi Road → Loi Kroh Road", "struttura": "The Sila Suites"}, "03/01": {"tappa": "Chiang Mai", "mattina": "Wat Phra Singh Woramahawihan → Wat Chedi Luang Worawihan → Wat Chiang Man", "pomeriggio": "Wat Phrathat Doi Suthep, Tambon Su Thep, Mueang Chiang Mai District, Chiang Mai 50200, Thailandia → Wat Phra That Doi Kham → Wat Aranyawas (Wat Ban Pong)", "sera": "Cena libera", "struttura": "The Sila Suites"}, "04/01": {"tappa": "Phuket", "mattina": "✈️ Nok Air DD127 · Chiang Mai 11:15 → Bangkok Don Mueang 12:30", "pomeriggio": "✈️ Nok Air DD530 · Bangkok Don Mueang 13:45 → Phuket 15:15 · Check-in resort", "sera": "Passeggiata & cena di pesce", "struttura": "Patong Paragon"}, "05/01": {"tappa": "Phuket", "mattina": "🐘 11:15 ritrovo Lily Elephant Camp, 143, บ้านบางทราย, 6, Tambon Pa Klok, Amphoe Thalang → 11:30 happy hour con gli elefanti → Wat Aranyawas (Wat Ban Pong)", "pomeriggio": "Patong beach", "sera": "Cena a Patong", "struttura": "Patong Paragon"}, "06/01": {"tappa": "Phuket", "mattina": "Spiaggia", "pomeriggio": "Phuket Old Town → Phuket Big Buddha", "sera": "Cocktail al tramonto in spiaggia", "struttura": "Patong Paragon"}, "07/01": {"tappa": "Phuket", "mattina": "Kata e Karon Beach o Phi Phi Island", "pomeriggio": "Tramonto a Promthep Cape", "sera": "Cena d'arrivederci", "struttura": "Patong Paragon"}, "08/01": {"tappa": "Phuket", "mattina": "Check-out & ultimi acquisti", "pomeriggio": "Trasferimento aeroporto", "sera": "✈️ 23:55 partenza Phuket (HKT) → Jeddah (JED), Saudia SV853 · arrivo 9 gennaio ore 04:55", "struttura": "-"}};
+const itineraryJan2027Key='thaiItineraryJan2027Revision20261224v1';
+if(!sGet(itineraryJan2027Key)){
+  data.itinerary.forEach(day=>{
+    const updated=ITINERARY_JAN2027[String(day.data).slice(0,5)];
+    if(updated)Object.assign(day,updated);
+  });
+  sSet(KEY,JSON.stringify(data));
+  sSet(itineraryJan2027Key,'1');
+}
 renderItinerary=function(){
   const days=data.itinerary.map((o,i)=>{
     const d=String(o.data).slice(0,5),[g,m]=d.split('/').map(Number),dt=new Date(m===12?2026:2027,m-1,g),ok=!isNaN(dt);
